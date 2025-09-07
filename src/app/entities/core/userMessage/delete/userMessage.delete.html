@@ -1,0 +1,35 @@
+
+<!-- Delete Form of [Core].[UserMessage] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("UserMessage")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #userMessageDeleteUI='ngForm'
+          (ngSubmit)='onDelete(userMessageDeleteUI)'>
+        <div class='container'>
+            <presenter name='userProfile_Id'
+                       title='پروفایل کاربر : '
+                       [value]='currentInstance.userProfile!.descriptor' />
+			<presenter name='title'
+                       title='عنوان : '
+                       [value]='currentInstance.title' />
+			<presenter name='context'
+                       title='پیام : '
+                       [value]='currentInstance.context' />
+			<presenter name='messageType_Id'
+                       title='نوع پیام : '
+                       [value]='currentInstance.messageType!.descriptor' />
+			<presenter name='sendDate'
+                       title='تاریخ ارسال : '
+                       [value]='currentInstance.sendDate | date:"fullDate"' />
+			<presenter name='viewDate'
+                       title='تاریخ مشاهده : '
+                       [value]='currentInstance.viewDate | date:"fullDate"' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(userMessageDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

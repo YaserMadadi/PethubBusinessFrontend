@@ -1,0 +1,102 @@
+
+<!-- Edit Form of [Core].[Promotion] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("طرح تشویقی")'
+           (onClosed)='closed(false)'>
+    <form #promotionEditUI='ngForm'
+          (ngSubmit)='Save(promotionEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- نوع آگهی -->
+            <div class='mb-3'>
+                <lookup #advertisementType
+                        required
+                        name='advertisementType'
+                        label='نوع آگهی : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='advertisementTypeLinker.list$ | async'
+                        [locked]='advertisementTypeLinker.locked'
+                        [filterable]='advertisementTypeLinker.filterable'
+                        [(ngModel)]='currentInstance.advertisementType'
+                        [(selectedItem)]='currentInstance.advertisementType'
+                        (onSeek)='advertisementTypeLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Title -->
+            <div class='form-floating mb-3'>
+                <input #title
+                   required
+                   id='title'
+                   name='title'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.title' />
+                <label for='title'>عنوان</label>
+            </div> 
+				<!-- From -->
+            <!-- <div class='form-floating mb-3'>
+                <input #from
+                   required
+                   id='from'
+                   name='from'
+                   class='form-control'
+                   type='date'
+                   [(ngModel)]='currentInstance.from' />
+                <label for='from'>از تاریخ</label>
+            </div> --> 
+				<!-- To -->
+            <!-- <div class='form-floating mb-3'>
+                <input #to
+                   required
+                   id='to'
+                   name='to'
+                   class='form-control'
+                   type='date'
+                   [(ngModel)]='currentInstance.to' />
+                <label for='to'>تا تاریخ</label>
+            </div> --> 
+				<!-- ExtraDurationFactor -->
+            <div class='form-floating mb-3'>
+                <input #extraDurationFactor
+                   required
+                   id='extraDurationFactor'
+                   name='extraDurationFactor'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.extraDurationFactor' />
+                <label for='extraDurationFactor'>درصد افزایش مدت زمان</label>
+            </div> 
+				<!-- IsActive -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsActive'
+                       name='IsActive'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isActive' />
+                <label class='form-check-label' for='IsActive'>
+                    وضعیت
+                </label>
+            </div>
+				<!-- Description -->
+            <div class='form-floating mb-3'>
+                <input #description
+                   required
+                   id='description'
+                   name='description'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.description' />
+                <label for='description'>توضیحات</label>
+            </div> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!promotionEditUI.valid'
+                  (onSave)='Save(promotionEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

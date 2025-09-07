@@ -1,0 +1,105 @@
+
+<div class="card text-center">
+    <div class="card-body">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+					<th>آگهی</th>
+					<th>تعرفه درج آگهی</th>
+					<th>زمان شروع</th>
+					<th>زمان خاتمه</th>
+					<th>طرح تشویقی</th>
+					<th>زمان خانمه بعد از طرح تشویقی</th>
+					<th>وضعیت های پرداخت</th>
+					<th></th>
+                </tr>
+                <tr> 
+                    <th></th>
+					
+					<th>
+                        <lookup [items]='advertisementLinker.list$ | async'
+                                textField='descriptor'
+                                valueField='id'
+                                [filterable]='advertisementLinker.filterable'
+                                [(ngModel)]='filterInstance.advertisement'
+                                [(selectedItem)]='filterInstance.advertisement'
+                                (onSeek)='advertisementLinker.onSeek($event)'
+                                (onInit)='advertisementLinker.onInit($event)'
+                                (selectedItemChange)='onSeek()' />
+                    </th>
+					
+					<th>
+                        <lookup [items]='planLinker.list$ | async'
+                                textField='descriptor'
+                                valueField='id'
+                                [filterable]='planLinker.filterable'
+                                [(ngModel)]='filterInstance.plan'
+                                [(selectedItem)]='filterInstance.plan'
+                                (onSeek)='planLinker.onSeek($event)'
+                                (onInit)='planLinker.onInit($event)'
+                                (selectedItemChange)='onSeek()' />
+                    </th>
+					<th></th>
+					<th></th>
+					
+					<th>
+                        <lookup [items]='promotionLinker.list$ | async'
+                                textField='descriptor'
+                                valueField='id'
+                                [filterable]='promotionLinker.filterable'
+                                [(ngModel)]='filterInstance.promotion'
+                                [(selectedItem)]='filterInstance.promotion'
+                                (onSeek)='promotionLinker.onSeek($event)'
+                                (onInit)='promotionLinker.onInit($event)'
+                                (selectedItemChange)='onSeek()' />
+                    </th>
+					<th></th>
+					<th></th>
+					
+					<th class='action'></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(advertisementPlan of list$ | async; track advertisementPlan; let i = $index) {
+                <tr (click)='onRowClick(advertisementPlan)'
+                    (dblclick)='onRowDblClick(advertisementPlanEditUI, $event)'
+                    [class.table-primary]='currentInstance.id == advertisementPlan?.id'
+                    (mouseenter)='setIndex(i)'
+                    (mouseleave)='setIndex(-1)'>
+                    <td>{{ i + 1 }}</td>
+					<td>{{ advertisementPlan.advertisement!.descriptor }}</td>
+					<td>{{ advertisementPlan.plan!.descriptor }}</td>
+					<td>{{ advertisementPlan.startTime| date:"fullDate" }}</td>
+					<td>{{ advertisementPlan.expireTime| date:"fullDate" }}</td>
+					<td>{{ advertisementPlan.promotion!.descriptor }}</td>
+					<td>{{ advertisementPlan.promotedExpireTime| date:"fullDate" }}</td>
+					<td>{{ advertisementPlan.status!.descriptor }}</td>
+					<td class='action'>
+                        <row-buttons [id]='advertisementPlan.id'
+                                     route='/core/advertisementPlan'
+                                     *ngIf='checkIndex(i)'
+                                     (onEdit)='onEditButtonClick(advertisementPlanEditUI, advertisementPlan)' />
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class='card-footer text-body-secondary'>
+        <detail-buttons class='text-end'
+                        [currentInstance_Id]='currentInstance.id'
+                        (addButtonClick)='onAddButtonClick(advertisementPlanEditUI)'
+                        (editButtonClick)='onEditButtonClick(advertisementPlanEditUI)'
+                        (deleteButtonClick)='onDeleteButtonClick(advertisementPlanDeleteUI)'
+                        (refreshButtonClick)='onReload()'>
+        </detail-buttons>
+    </div>
+</div>
+
+<core-advertisementPlan-edit #advertisementPlanEditUI 
+                                [statusLocked]='true'
+                                (onClosed)='onEditUIClosed($event)'/>
+<core-advertisementPlan-delete #advertisementPlanDeleteUI 
+                                (onClosed)='onDeleteUIClosed($event)'/>
+

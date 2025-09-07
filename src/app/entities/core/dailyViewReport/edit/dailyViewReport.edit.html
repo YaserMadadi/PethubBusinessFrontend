@@ -1,0 +1,57 @@
+
+<!-- Edit Form of [Core].[DailyViewReport] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("بازدید روزانه")'
+           (onClosed)='closed(false)'>
+    <form #dailyViewReportEditUI='ngForm'
+          (ngSubmit)='Save(dailyViewReportEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- بیزینس -->
+            <div class='mb-3'>
+                <lookup #business
+                        required
+                        name='business'
+                        label='بیزینس : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='businessLinker.list$ | async'
+                        [locked]='businessLinker.locked'
+                        [filterable]='businessLinker.filterable'
+                        [(ngModel)]='currentInstance.business'
+                        [(selectedItem)]='currentInstance.business'
+                        (onSeek)='businessLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Date -->
+            <!-- <div class='form-floating mb-3'>
+                <input #date
+                   required
+                   id='date'
+                   name='date'
+                   class='form-control'
+                   type='date'
+                   [(ngModel)]='currentInstance.date' />
+                <label for='date'>تاریخ</label>
+            </div> --> 
+				<!-- ViewCount -->
+            <div class='form-floating mb-3'>
+                <input #viewCount
+                   required
+                   id='viewCount'
+                   name='viewCount'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.viewCount' />
+                <label for='viewCount'>تعداد بازدید</label>
+            </div> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!dailyViewReportEditUI.valid'
+                  (onSave)='Save(dailyViewReportEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

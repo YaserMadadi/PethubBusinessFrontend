@@ -1,0 +1,152 @@
+
+<!-- Edit Form of [Core].[BusinessOwnerProfile] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("پروفایل صاحب بیزینس")'
+           (onClosed)='closed(false)'>
+    <form #businessOwnerProfileEditUI='ngForm'
+          (ngSubmit)='Save(businessOwnerProfileEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- User Credential -->
+            <div class='mb-3'>
+                <lookup #userCredential
+                        required
+                        name='userCredential'
+                        label='User Credential : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='userCredentialLinker.list$ | async'
+                        [locked]='userCredentialLinker.locked'
+                        [filterable]='userCredentialLinker.filterable'
+                        [(ngModel)]='currentInstance.userCredential'
+                        [(selectedItem)]='currentInstance.userCredential'
+                        (onSeek)='userCredentialLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Code -->
+            <div class='form-floating mb-3'>
+                <input #code
+                   required
+                   id='code'
+                   name='code'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.code' />
+                <label for='code'>شماره</label>
+            </div> 
+				<!-- جنسیت -->
+            <div class='mb-3'>
+                <lookup #gender
+                        required
+                        name='gender'
+                        label='جنسیت : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='genderLinker.list$ | async'
+                        [locked]='genderLinker.locked'
+                        [filterable]='genderLinker.filterable'
+                        [(ngModel)]='currentInstance.gender'
+                        [(selectedItem)]='currentInstance.gender'
+                        (onSeek)='genderLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- FirstName -->
+            <div class='form-floating mb-3'>
+                <input #firstName
+                   required
+                   id='firstName'
+                   name='firstName'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.firstName' />
+                <label for='firstName'>نام</label>
+            </div> 
+				<!-- LastName -->
+            <div class='form-floating mb-3'>
+                <input #lastName
+                   required
+                   id='lastName'
+                   name='lastName'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.lastName' />
+                <label for='lastName'>نام خانوادگی</label>
+            </div> 
+				<!-- Email -->
+            <div class='form-floating mb-3'>
+                <input #email
+                   required
+                   id='email'
+                   name='email'
+                   class='form-control'
+                   type='email'
+                   [(ngModel)]='currentInstance.email' />
+                <label for='email'>آدرس ایمیل</label>
+            </div> 
+				<!-- PhoneNumber -->
+            <div class='form-floating mb-3'>
+                <input #phoneNumber
+                   required
+                   id='phoneNumber'
+                   name='phoneNumber'
+                   class='form-control'
+                   type='tel'
+                   [(ngModel)]='currentInstance.phoneNumber' />
+                <label for='phoneNumber'>شماره تماس</label>
+            </div> 
+				<!-- AboutMe -->
+            <div class='form-floating mb-3'>
+                <textarea #aboutMe
+                       id='aboutMe'
+                       name='aboutMe'
+                       class='form-control'
+                       rows='3'
+                       [(ngModel)]='currentInstance.aboutMe' ></textarea>
+                <label for='aboutMe'>About Me</label>
+            </div> 
+				<!-- EmailIsVerified -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='EmailIsVerified'
+                       name='EmailIsVerified'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.emailIsVerified' />
+                <label class='form-check-label' for='EmailIsVerified'>
+                    وضعیت تایید ایمیل
+                </label>
+            </div>
+				<!-- PhoneNumberIsVerified -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='PhoneNumberIsVerified'
+                       name='PhoneNumberIsVerified'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.phoneNumberIsVerified' />
+                <label class='form-check-label' for='PhoneNumberIsVerified'>
+                    وضعیت تایید شماره تماس
+                </label>
+            </div>
+				<!-- IsActive -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsActive'
+                       name='IsActive'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isActive' />
+                <label class='form-check-label' for='IsActive'>
+                    Is Active
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!businessOwnerProfileEditUI.valid'
+                  (onSave)='Save(businessOwnerProfileEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

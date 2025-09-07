@@ -1,0 +1,23 @@
+
+<!-- Delete Form of [App].[MenuSection] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("MenuSection")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #menuSectionDeleteUI='ngForm'
+          (ngSubmit)='onDelete(menuSectionDeleteUI)'>
+        <div class='container'>
+            <presenter name='name'
+                       title='عنوان : '
+                       [value]='currentInstance.name' />
+			<presenter name='userType_Id'
+                       title='نوع دسترسی : '
+                       [value]='currentInstance.userType!.descriptor' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(menuSectionDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

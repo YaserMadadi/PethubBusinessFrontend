@@ -1,0 +1,139 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='بیزینس'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='عنوان'>
+                            {{ currentInstance.title  }}
+                        </presenter-textbox>
+						<presenter-textbox title='پروفایل صاحب بیزینس'>
+                            {{ currentInstance.businessOwnerProfile?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='صنعت'>
+                            {{ currentInstance.industry?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='شهر'>
+                            {{ currentInstance.city?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='آدرس'>
+                            {{ currentInstance.address  }}
+                        </presenter-textbox>
+						<presenter-textbox title='نقشه'>
+                            {{ currentInstance.googleMap  }}
+                        </presenter-textbox>
+						<presenter-textbox title='کد پستی'>
+                            {{ currentInstance.postalCode  }}
+                        </presenter-textbox>
+						<presenter-textbox title='آدرس وب سایت'>
+                            {{ currentInstance.webSite  }}
+                        </presenter-textbox>
+						<presenter-textbox title='شماره تماس'>
+                            {{ currentInstance.phoneNumber  }}
+                        </presenter-textbox>
+						<presenter-textbox title='تعداد امتیاز'>
+                            {{ currentInstance.rateCount | number }}
+                        </presenter-textbox>
+						<presenter-textbox title='امتیاز'>
+                            {{ currentInstance.rateValue | number }}
+                        </presenter-textbox>
+						<presenter-textbox title='تعداد کلمات کلیدی'>
+                            {{ currentInstance.keyWordCount | number }}
+                        </presenter-textbox>
+						<presenter-textbox title='تعداد شعب'>
+                            {{ currentInstance.branchCount | number }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                
+                <c-tabs [activeItemKey]="'advertisement'"
+                        class="m-3 detail-tabs">
+                    <c-tabs-list variant="tabs">
+                        
+                        <button cTab
+                                itemKey='advertisement'
+                                (dblclick)='navigateTo("core/advertisement")'>آگهی</button>
+                        <button cTab
+                                itemKey='businessActiveTime'
+                                (dblclick)='navigateTo("core/businessActiveTime")'>Business Active Time</button>
+                        <button cTab
+                                itemKey='businessBranch'
+                                (dblclick)='navigateTo("core/businessBranch")'>شعب بیزینس</button>
+                        <button cTab
+                                itemKey='businessContact'
+                                (dblclick)='navigateTo("core/businessContact")'>کانال ارتباطی بیزینس</button>
+                        <button cTab
+                                itemKey='businessImage'
+                                (dblclick)='navigateTo("core/businessImage")'>Business Image</button>
+                        <button cTab
+                                itemKey='businessKeyword'
+                                (dblclick)='navigateTo("core/businessKeyword")'>کلمات کلیدی بیزینس</button>
+                        <button cTab
+                                itemKey='businessReview'
+                                (dblclick)='navigateTo("core/businessReview")'>بازخورد بیزینس</button>
+                        <button cTab
+                                itemKey='businessView'
+                                (dblclick)='navigateTo("core/businessView")'>آمار بازدید</button>
+                        <button cTab
+                                itemKey='dailyViewReport'
+                                (dblclick)='navigateTo("core/dailyViewReport")'>بازدید روزانه</button>
+                        <button cTab
+                                itemKey='testimonial'
+                                (dblclick)='navigateTo("core/testimonial")'>Testimonial</button>
+                    </c-tabs-list>
+                    <c-tabs-content>
+                        
+                        <c-tab-panel class='p-3'
+                                     itemKey='advertisement'>
+                            <core-business-advertisement-detail [business]='currentInstance' />
+                        </c-tab-panel>
+                        <c-tab-panel class='p-3'
+                                     itemKey='businessActiveTime'>
+                            <core-business-businessActiveTime-detail [business]='currentInstance' />
+                        </c-tab-panel>
+                        <c-tab-panel class='p-3'
+                                     itemKey='businessBranch'>
+                            <core-business-businessBranch-detail [business]='currentInstance' />
+                        </c-tab-panel>
+                        <c-tab-panel class='p-3'
+                                     itemKey='businessContact'>
+                            <core-business-businessContact-detail [business]='currentInstance' />
+                        </c-tab-panel>
+                        <c-tab-panel class='p-3'
+                                     itemKey='businessImage'>
+                            <core-business-businessImage-detail [business]='currentInstance' />
+                        </c-tab-panel>
+                        <c-tab-panel class='p-3'
+                                     itemKey='businessKeyword'>
+                            <core-business-businessKeyword-detail [business]='currentInstance' />
+                        </c-tab-panel>
+                        <c-tab-panel class='p-3'
+                                     itemKey='businessReview'>
+                            <core-business-businessReview-detail [business]='currentInstance' />
+                        </c-tab-panel>
+                        <c-tab-panel class='p-3'
+                                     itemKey='businessView'>
+                            <core-business-businessView-detail [business]='currentInstance' />
+                        </c-tab-panel>
+                        <c-tab-panel class='p-3'
+                                     itemKey='dailyViewReport'>
+                            <core-business-dailyViewReport-detail [business]='currentInstance' />
+                        </c-tab-panel>
+                        <c-tab-panel class='p-3'
+                                     itemKey='testimonial'>
+                            <core-business-testimonial-detail [business]='currentInstance' />
+                        </c-tab-panel>
+                    </c-tabs-content>
+                </c-tabs>
+            </div>
+        </div>
+    </div>
+</div>
+

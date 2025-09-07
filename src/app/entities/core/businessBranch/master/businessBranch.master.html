@@ -1,0 +1,39 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='شعب بیزینس'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='بیزینس'>
+                            {{ currentInstance.business?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='شهر'>
+                            {{ currentInstance.city?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='آدرس'>
+                            {{ currentInstance.address  }}
+                        </presenter-textbox>
+						<presenter-textbox title='کد پستی'>
+                            {{ currentInstance.postalCode  }}
+                        </presenter-textbox>
+						<presenter-textbox title='نقشه'>
+                            {{ currentInstance.googleMap  }}
+                        </presenter-textbox>
+						<presenter-textbox title='شماره تماس'>
+                            {{ currentInstance.phoneNumber  }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                <!-- // there is no detail tab -->
+            </div>
+        </div>
+    </div>
+</div>
+

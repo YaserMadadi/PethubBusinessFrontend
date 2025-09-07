@@ -1,0 +1,116 @@
+
+<!-- Edit Form of [Core].[AdvertisementPlan] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("پلن آگهی")'
+           (onClosed)='closed(false)'>
+    <form #advertisementPlanEditUI='ngForm'
+          (ngSubmit)='Save(advertisementPlanEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- آگهی -->
+            <div class='mb-3'>
+                <lookup #advertisement
+                        required
+                        name='advertisement'
+                        label='آگهی : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='advertisementLinker.list$ | async'
+                        [locked]='advertisementLinker.locked'
+                        [filterable]='advertisementLinker.filterable'
+                        [(ngModel)]='currentInstance.advertisement'
+                        [(selectedItem)]='currentInstance.advertisement'
+                        (onSeek)='advertisementLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- تعرفه درج آگهی -->
+            <div class='mb-3'>
+                <lookup #plan
+                        required
+                        name='plan'
+                        label='تعرفه درج آگهی : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='planLinker.list$ | async'
+                        [locked]='planLinker.locked'
+                        [filterable]='planLinker.filterable'
+                        [(ngModel)]='currentInstance.plan'
+                        [(selectedItem)]='currentInstance.plan'
+                        (onSeek)='planLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- StartTime -->
+            <!-- <div class='form-floating mb-3'>
+                <input #startTime
+                   required
+                   id='startTime'
+                   name='startTime'
+                   class='form-control'
+                   type='datetime'
+                   [(ngModel)]='currentInstance.startTime' />
+                <label for='startTime'>زمان شروع</label>
+            </div> --> 
+				<!-- ExpireTime -->
+            <!-- <div class='form-floating mb-3'>
+                <input #expireTime
+                   required
+                   id='expireTime'
+                   name='expireTime'
+                   class='form-control'
+                   type='datetime'
+                   [(ngModel)]='currentInstance.expireTime' />
+                <label for='expireTime'>زمان خاتمه</label>
+            </div> --> 
+				<!-- طرح تشویقی -->
+            <div class='mb-3'>
+                <lookup #promotion
+                        required
+                        name='promotion'
+                        label='طرح تشویقی : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='promotionLinker.list$ | async'
+                        [locked]='promotionLinker.locked'
+                        [filterable]='promotionLinker.filterable'
+                        [(ngModel)]='currentInstance.promotion'
+                        [(selectedItem)]='currentInstance.promotion'
+                        (onSeek)='promotionLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- PromotedExpireTime -->
+            <!-- <div class='form-floating mb-3'>
+                <input #promotedExpireTime
+                   required
+                   id='promotedExpireTime'
+                   name='promotedExpireTime'
+                   class='form-control'
+                   type='datetime'
+                   [(ngModel)]='currentInstance.promotedExpireTime' />
+                <label for='promotedExpireTime'>زمان خانمه بعد از طرح تشویقی</label>
+            </div> --> 
+				<!-- وضعیت های پرداخت -->
+            <div class='mb-3'>
+                <lookup #status
+                        required
+                        name='status'
+                        label='وضعیت های پرداخت : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='statusLinker.list$ | async'
+                        [locked]='statusLinker.locked'
+                        [filterable]='statusLinker.filterable'
+                        [(ngModel)]='currentInstance.status'
+                        [(selectedItem)]='currentInstance.status'
+                        (onSeek)='statusLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!advertisementPlanEditUI.valid'
+                  (onSave)='Save(advertisementPlanEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

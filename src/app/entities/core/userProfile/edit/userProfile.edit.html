@@ -1,0 +1,91 @@
+
+<!-- Edit Form of [Core].[UserProfile] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("پروفایل کاربر")'
+           (onClosed)='closed(false)'>
+    <form #userProfileEditUI='ngForm'
+          (ngSubmit)='Save(userProfileEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- جنسیت -->
+            <div class='mb-3'>
+                <lookup #gender
+                        required
+                        name='gender'
+                        label='جنسیت : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='genderLinker.list$ | async'
+                        [locked]='genderLinker.locked'
+                        [filterable]='genderLinker.filterable'
+                        [(ngModel)]='currentInstance.gender'
+                        [(selectedItem)]='currentInstance.gender'
+                        (onSeek)='genderLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- FirstName -->
+            <div class='form-floating mb-3'>
+                <input #firstName
+                   required
+                   id='firstName'
+                   name='firstName'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.firstName' />
+                <label for='firstName'>نام</label>
+            </div> 
+				<!-- LastName -->
+            <div class='form-floating mb-3'>
+                <input #lastName
+                   required
+                   id='lastName'
+                   name='lastName'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.lastName' />
+                <label for='lastName'>نام خانوادگی</label>
+            </div> 
+				<!-- CountryCode -->
+            <div class='form-floating mb-3'>
+                <input #countryCode
+                   required
+                   id='countryCode'
+                   name='countryCode'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.countryCode' />
+                <label for='countryCode'>کد کشور</label>
+            </div> 
+				<!-- PhoneNumber -->
+            <div class='form-floating mb-3'>
+                <input #phoneNumber
+                   required
+                   id='phoneNumber'
+                   name='phoneNumber'
+                   class='form-control'
+                   type='tel'
+                   [(ngModel)]='currentInstance.phoneNumber' />
+                <label for='phoneNumber'>شماره تماس</label>
+            </div> 
+				<!-- PhoneNumberIsVerified -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='PhoneNumberIsVerified'
+                       name='PhoneNumberIsVerified'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.phoneNumberIsVerified' />
+                <label class='form-check-label' for='PhoneNumberIsVerified'>
+                    تایید شماره تماس
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!userProfileEditUI.valid'
+                  (onSave)='Save(userProfileEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

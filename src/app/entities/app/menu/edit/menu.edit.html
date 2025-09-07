@@ -1,0 +1,80 @@
+
+<!-- Edit Form of [App].[Menu] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("منو")'
+           (onClosed)='closed(false)'>
+    <form #menuEditUI='ngForm'
+          (ngSubmit)='Save(menuEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- Name -->
+            <div class='form-floating mb-3'>
+                <input #name
+                   required
+                   id='name'
+                   name='name'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.name' />
+                <label for='name'>عنوان منو</label>
+            </div> 
+				<!-- گروه منو -->
+            <div class='mb-3'>
+                <lookup #menuSection
+                        required
+                        name='menuSection'
+                        label='گروه منو : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='menuSectionLinker.list$ | async'
+                        [locked]='menuSectionLinker.locked'
+                        [filterable]='menuSectionLinker.filterable'
+                        [(ngModel)]='currentInstance.menuSection'
+                        [(selectedItem)]='currentInstance.menuSection'
+                        (onSeek)='menuSectionLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Icon -->
+            <div class='form-floating mb-3'>
+                <input #icon
+                   required
+                   id='icon'
+                   name='icon'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.icon' />
+                <label for='icon'>آیکون</label>
+            </div> 
+				<!-- Url -->
+            <div class='form-floating mb-3'>
+                <input #url
+                   required
+                   id='url'
+                   name='url'
+                   class='form-control'
+                   type='url'
+                   [(ngModel)]='currentInstance.url' />
+                <label for='url'>مسیر</label>
+            </div> 
+				<!-- IsActive -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsActive'
+                       name='IsActive'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isActive' />
+                <label class='form-check-label' for='IsActive'>
+                    وضعیت
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!menuEditUI.valid'
+                  (onSave)='Save(menuEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

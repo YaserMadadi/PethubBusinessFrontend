@@ -1,0 +1,38 @@
+
+<!-- Delete Form of [Core].[Plan] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("Plan")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #planDeleteUI='ngForm'
+          (ngSubmit)='onDelete(planDeleteUI)'>
+        <div class='container'>
+            <presenter name='title'
+                       title='عنوان : '
+                       [value]='currentInstance.title' />
+			<presenter name='advertisementType_Id'
+                       title='نوع آگهی : '
+                       [value]='currentInstance.advertisementType!.descriptor' />
+			<presenter name='placement_Id'
+                       title='جایگاه تبلیغ : '
+                       [value]='currentInstance.placement!.descriptor' />
+			<presenter name='duration_Id'
+                       title='مدت زمان : '
+                       [value]='currentInstance.duration!.descriptor' />
+			<presenter name='price'
+                       title='مبلغ پکیج : '
+                       [value]='currentInstance.price ' />
+			<presenter name='pricePerDay'
+                       title='هزینه روزانه : '
+                       [value]='currentInstance.pricePerDay ' />
+			<presenter name='isActive'
+                       title='وضعیت : '
+                       [value]='currentInstance.isActive | isActive' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(planDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

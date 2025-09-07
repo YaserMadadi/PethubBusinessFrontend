@@ -1,0 +1,32 @@
+
+<!-- Delete Form of [Core].[BusinessReview] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("BusinessReview")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #businessReviewDeleteUI='ngForm'
+          (ngSubmit)='onDelete(businessReviewDeleteUI)'>
+        <div class='container'>
+            <presenter name='userProfile_Id'
+                       title='پروفایل کاربر : '
+                       [value]='currentInstance.userProfile!.descriptor' />
+			<presenter name='business_Id'
+                       title='بیزینس : '
+                       [value]='currentInstance.business!.descriptor' />
+			<presenter name='dateTime'
+                       title='زمان : '
+                       [value]='currentInstance.dateTime | date:"fullDate"' />
+			<presenter name='rate'
+                       title='امتیاز : '
+                       [value]='currentInstance.rate | number' />
+			<presenter name='comment'
+                       title='توضیحات : '
+                       [value]='currentInstance.comment' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(businessReviewDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

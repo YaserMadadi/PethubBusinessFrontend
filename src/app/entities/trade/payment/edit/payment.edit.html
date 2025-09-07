@@ -1,0 +1,123 @@
+
+<!-- Edit Form of [Trade].[Payment] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("پرداخت")'
+           (onClosed)='closed(false)'>
+    <form #paymentEditUI='ngForm'
+          (ngSubmit)='Save(paymentEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- فاکتور -->
+            <div class='mb-3'>
+                <lookup #invoice
+                        required
+                        name='invoice'
+                        label='فاکتور : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='invoiceLinker.list$ | async'
+                        [locked]='invoiceLinker.locked'
+                        [filterable]='invoiceLinker.filterable'
+                        [(ngModel)]='currentInstance.invoice'
+                        [(selectedItem)]='currentInstance.invoice'
+                        (onSeek)='invoiceLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- نوع پرداخت -->
+            <div class='mb-3'>
+                <lookup #paymentType
+                        required
+                        name='paymentType'
+                        label='نوع پرداخت : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='paymentTypeLinker.list$ | async'
+                        [locked]='paymentTypeLinker.locked'
+                        [filterable]='paymentTypeLinker.filterable'
+                        [(ngModel)]='currentInstance.paymentType'
+                        [(selectedItem)]='currentInstance.paymentType'
+                        (onSeek)='paymentTypeLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- TransactionTime -->
+            <!-- <div class='form-floating mb-3'>
+                <input #transactionTime
+                   required
+                   id='transactionTime'
+                   name='transactionTime'
+                   class='form-control'
+                   type='datetime'
+                   [(ngModel)]='currentInstance.transactionTime' />
+                <label for='transactionTime'>زمان تراکنش</label>
+            </div> --> 
+				<!-- Amount -->
+            <div class='form-floating mb-3'>
+                <input #amount
+                   required
+                   id='amount'
+                   name='amount'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.amount' />
+                <label for='amount'>مبلغ تراکنش</label>
+            </div> 
+				<!-- وضعیت پرداخت -->
+            <div class='mb-3'>
+                <lookup #paymentStatus
+                        required
+                        name='paymentStatus'
+                        label='وضعیت پرداخت : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='paymentStatusLinker.list$ | async'
+                        [locked]='paymentStatusLinker.locked'
+                        [filterable]='paymentStatusLinker.filterable'
+                        [(ngModel)]='currentInstance.paymentStatus'
+                        [(selectedItem)]='currentInstance.paymentStatus'
+                        (onSeek)='paymentStatusLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- IsPaid -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsPaid'
+                       name='IsPaid'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isPaid' />
+                <label class='form-check-label' for='IsPaid'>
+                    پرداخت شده
+                </label>
+            </div>
+				<!-- ReferenceNumber -->
+            <div class='form-floating mb-3'>
+                <input #referenceNumber
+                   required
+                   id='referenceNumber'
+                   name='referenceNumber'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.referenceNumber' />
+                <label for='referenceNumber'>شماره مرجع</label>
+            </div> 
+				<!-- Description -->
+            <div class='form-floating mb-3'>
+                <input #description
+                   required
+                   id='description'
+                   name='description'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.description' />
+                <label for='description'>توضیحات</label>
+            </div> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!paymentEditUI.valid'
+                  (onSave)='Save(paymentEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

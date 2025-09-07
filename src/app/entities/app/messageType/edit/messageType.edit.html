@@ -1,0 +1,30 @@
+
+<!-- Edit Form of [App].[MessageType] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("نوع پیام")'
+           (onClosed)='closed(false)'>
+    <form #messageTypeEditUI='ngForm'
+          (ngSubmit)='Save(messageTypeEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- Title -->
+            <div class='form-floating mb-3'>
+                <input #title
+                   required
+                   id='title'
+                   name='title'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.title' />
+                <label for='title'>عنوان</label>
+            </div> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!messageTypeEditUI.valid'
+                  (onSave)='Save(messageTypeEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

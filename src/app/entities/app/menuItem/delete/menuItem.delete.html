@@ -1,0 +1,32 @@
+
+<!-- Delete Form of [App].[MenuItem] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("MenuItem")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #menuItemDeleteUI='ngForm'
+          (ngSubmit)='onDelete(menuItemDeleteUI)'>
+        <div class='container'>
+            <presenter name='name'
+                       title='عنوان : '
+                       [value]='currentInstance.name' />
+			<presenter name='menu_Id'
+                       title='منو : '
+                       [value]='currentInstance.menu!.descriptor' />
+			<presenter name='url'
+                       title='مسیر : '
+                       [value]='currentInstance.url' />
+			<presenter name='icon'
+                       title='آیکون : '
+                       [value]='currentInstance.icon' />
+			<presenter name='isActive'
+                       title='وضعیت : '
+                       [value]='currentInstance.isActive | isActive' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(menuItemDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

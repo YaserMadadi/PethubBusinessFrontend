@@ -1,0 +1,84 @@
+
+<div class="card text-center">
+    <div class="card-body">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+					<th>پروفایل صاحب بیزینس</th>
+					<th>نوع تایید</th>
+					<th>کد</th>
+					<th>زمان تولید</th>
+					<th>زمان انقضا</th>
+					<th></th>
+                </tr>
+                <tr> 
+                    <th></th>
+					<th></th>
+					
+					<th>
+                        <lookup [items]='verificationTypeLinker.list$ | async'
+                                textField='descriptor'
+                                valueField='id'
+                                [filterable]='verificationTypeLinker.filterable'
+                                [(ngModel)]='filterInstance.verificationType'
+                                [(selectedItem)]='filterInstance.verificationType'
+                                (onSeek)='verificationTypeLinker.onSeek($event)'
+                                (onInit)='verificationTypeLinker.onInit($event)'
+                                (selectedItemChange)='onSeek()' />
+                    </th>
+					
+					<th>
+                        <input type='text'
+                                class='form-control'
+                                [(ngModel)]='filterInstance.code'
+                                (input)='onSeek()'
+                                placeholder='جستجو کد' />
+                    </th>
+					<th></th>
+					<th></th>
+					
+					<th class='action'></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(businessVerificationCode of list$ | async; track businessVerificationCode; let i = $index) {
+                <tr (click)='onRowClick(businessVerificationCode)'
+                    (dblclick)='onRowDblClick(businessVerificationCodeEditUI, $event)'
+                    [class.table-primary]='currentInstance.id == businessVerificationCode?.id'
+                    (mouseenter)='setIndex(i)'
+                    (mouseleave)='setIndex(-1)'>
+                    <td>{{ i + 1 }}</td>
+					<td>{{ businessVerificationCode.businessOwnerProfile!.descriptor }}</td>
+					<td>{{ businessVerificationCode.verificationType!.descriptor }}</td>
+					<td>{{ businessVerificationCode.code }}</td>
+					<td>{{ businessVerificationCode.generateTime| date:"fullDate" }}</td>
+					<td>{{ businessVerificationCode.expireTime| date:"fullDate" }}</td>
+					<td class='action'>
+                        <row-buttons [id]='businessVerificationCode.id'
+                                     route='/core/businessVerificationCode'
+                                     *ngIf='checkIndex(i)'
+                                     (onEdit)='onEditButtonClick(businessVerificationCodeEditUI, businessVerificationCode)' />
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class='card-footer text-body-secondary'>
+        <detail-buttons class='text-end'
+                        [currentInstance_Id]='currentInstance.id'
+                        (addButtonClick)='onAddButtonClick(businessVerificationCodeEditUI)'
+                        (editButtonClick)='onEditButtonClick(businessVerificationCodeEditUI)'
+                        (deleteButtonClick)='onDeleteButtonClick(businessVerificationCodeDeleteUI)'
+                        (refreshButtonClick)='onReload()'>
+        </detail-buttons>
+    </div>
+</div>
+
+<core-businessVerificationCode-edit #businessVerificationCodeEditUI 
+                                [businessOwnerProfileLocked]='true'
+                                (onClosed)='onEditUIClosed($event)'/>
+<core-businessVerificationCode-delete #businessVerificationCodeDeleteUI 
+                                (onClosed)='onDeleteUIClosed($event)'/>
+

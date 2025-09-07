@@ -1,0 +1,29 @@
+
+<!-- Delete Form of [Core].[BusinessImage] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("BusinessImage")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #businessImageDeleteUI='ngForm'
+          (ngSubmit)='onDelete(businessImageDeleteUI)'>
+        <div class='container'>
+            <presenter name='business_Id'
+                       title='Business : '
+                       [value]='currentInstance.business!.descriptor' />
+			<presenter name='imageUrl'
+                       title='Image Url : '
+                       [value]='currentInstance.imageUrl' />
+			<presenter name='size'
+                       title='Size : '
+                       [value]='currentInstance.size | number' />
+			<presenter name='isActive'
+                       title='Is Active : '
+                       [value]='currentInstance.isActive | isActive' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(businessImageDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

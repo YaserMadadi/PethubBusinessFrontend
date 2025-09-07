@@ -1,0 +1,168 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='پروفایل صاحب بیزینس'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(businessOwnerProfileEditUI)'
+                              (editButtonClick)='editRecord(businessOwnerProfileEditUI)'
+                              (deleteButtonClick)='deleteRecord(businessOwnerProfileDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>User Credential</th>
+						<th>شماره</th>
+						<th>جنسیت</th>
+						<th>نام</th>
+						<th>نام خانوادگی</th>
+						<th>آدرس ایمیل</th>
+						<th>شماره تماس</th>
+						<th>About Me</th>
+						<th>وضعیت تایید ایمیل</th>
+						<th>وضعیت تایید شماره تماس</th>
+						<th>Is Active</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th>
+                                <lookup [items]='userCredentialLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='userCredentialLinker.filterable'
+                                        [(ngModel)]='filterInstance.userCredential'
+                                        [(selectedItem)]='filterInstance.userCredential'
+                                        (onSeek)='userCredentialLinker.onSeek($event)'
+                                        (onInit)='userCredentialLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th><input type='number'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.code'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو شماره' /></th>
+							<th>
+                                <lookup [items]='genderLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='genderLinker.filterable'
+                                        [(ngModel)]='filterInstance.gender'
+                                        [(selectedItem)]='filterInstance.gender'
+                                        (onSeek)='genderLinker.onSeek($event)'
+                                        (onInit)='genderLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.firstName'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو نام' /></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.lastName'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو نام خانوادگی' /></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.email'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو آدرس ایمیل' /></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.phoneNumber'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو شماره تماس' /></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.aboutMe'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو About Me' /></th>
+							<th><input type='checkbox'
+                                       [(ngModel)]='filterInstance.emailIsVerified'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو وضعیت تایید ایمیل' /></th>
+							<th><input type='checkbox'
+                                       [(ngModel)]='filterInstance.phoneNumberIsVerified'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو وضعیت تایید شماره تماس' /></th>
+							<th><input type='checkbox'
+                                       [(ngModel)]='filterInstance.isActive'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Is Active' /></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(businessOwnerProfile of list$ | async; track businessOwnerProfile; let i = $index) {
+                        <tr (click)='onSelect(businessOwnerProfile)'
+                            (dblclick)='onDoubleClick(businessOwnerProfileEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == businessOwnerProfile.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ businessOwnerProfile.userCredential?.descriptor }}</td>
+							<td>{{ businessOwnerProfile.code | number }}</td>
+							<td>{{ businessOwnerProfile.gender?.descriptor }}</td>
+							<td>{{ businessOwnerProfile.firstName }}</td>
+							<td>{{ businessOwnerProfile.lastName }}</td>
+							<td>{{ businessOwnerProfile.email }}</td>
+							<td>{{ businessOwnerProfile.phoneNumber }}</td>
+							<td>{{ businessOwnerProfile.aboutMe }}</td>
+							<td width='100px'>
+                                <input type='checkbox' 
+                                       [checked]='businessOwnerProfile.emailIsVerified' 
+                                       disabled />
+                            </td>
+							<td width='100px'>
+                                <input type='checkbox' 
+                                       [checked]='businessOwnerProfile.phoneNumberIsVerified' 
+                                       disabled />
+                            </td>
+							<td width='100px'>
+                                <input type='checkbox' 
+                                       [checked]='businessOwnerProfile.isActive' 
+                                       disabled />
+                            </td>
+                            <td>
+                                <row-buttons route='/core/businessOwnerProfile'
+                                             (onEdit)='editRecord(businessOwnerProfileEditUI, businessOwnerProfile)'
+                                             [id]='businessOwnerProfile.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<core-businessOwnerProfile-edit #businessOwnerProfileEditUI
+                 (onClosed)='onEditClosed($event)' />
+<core-businessOwnerProfile-delete #businessOwnerProfileDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+<core-business-edit #businessEditUI
+                        [businessOwnerProfileLocked]='true' />
+		<core-businessOwnerMessage-edit #businessOwnerMessageEditUI
+                        [businessOwnerProfileLocked]='true' />
+		<core-businessVerificationCode-edit #businessVerificationCodeEditUI
+                        [businessOwnerProfileLocked]='true' />
+		<trade-discountCredit-edit #discountCreditEditUI
+                        [businessOwnerProfileLocked]='true' />

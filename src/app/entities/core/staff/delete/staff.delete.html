@@ -1,0 +1,32 @@
+
+<!-- Delete Form of [Core].[Staff] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("Staff")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #staffDeleteUI='ngForm'
+          (ngSubmit)='onDelete(staffDeleteUI)'>
+        <div class='container'>
+            <presenter name='userCredential_Id'
+                       title='User Credential : '
+                       [value]='currentInstance.userCredential!.descriptor' />
+			<presenter name='gender_Id'
+                       title='جنسیت : '
+                       [value]='currentInstance.gender!.descriptor' />
+			<presenter name='firstName'
+                       title='نام : '
+                       [value]='currentInstance.firstName' />
+			<presenter name='lastName'
+                       title='نام خانوادگی : '
+                       [value]='currentInstance.lastName' />
+			<presenter name='email'
+                       title='آدرس ایمیل : '
+                       [value]='currentInstance.email' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(staffDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

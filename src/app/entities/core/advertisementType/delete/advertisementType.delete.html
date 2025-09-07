@@ -1,0 +1,23 @@
+
+<!-- Delete Form of [Core].[AdvertisementType] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("AdvertisementType")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #advertisementTypeDeleteUI='ngForm'
+          (ngSubmit)='onDelete(advertisementTypeDeleteUI)'>
+        <div class='container'>
+            <presenter name='title'
+                       title='عنوان : '
+                       [value]='currentInstance.title' />
+			<presenter name='isActive'
+                       title='وضعیت : '
+                       [value]='currentInstance.isActive | isActive' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(advertisementTypeDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

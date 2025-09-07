@@ -1,0 +1,63 @@
+
+<!-- Edit Form of [Core].[Placement] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("جایگاه تبلیغ")'
+           (onClosed)='closed(false)'>
+    <form #placementEditUI='ngForm'
+          (ngSubmit)='Save(placementEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- Title -->
+            <div class='form-floating mb-3'>
+                <input #title
+                   required
+                   id='title'
+                   name='title'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.title' />
+                <label for='title'>عنوان</label>
+            </div> 
+				<!-- MinValue -->
+            <div class='form-floating mb-3'>
+                <input #minValue
+                   required
+                   id='minValue'
+                   name='minValue'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.minValue' />
+                <label for='minValue'>کمینه</label>
+            </div> 
+				<!-- MaxValue -->
+            <div class='form-floating mb-3'>
+                <input #maxValue
+                   required
+                   id='maxValue'
+                   name='maxValue'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.maxValue' />
+                <label for='maxValue'>یشینه</label>
+            </div> 
+				<!-- Description -->
+            <div class='form-floating mb-3'>
+                <input #description
+                   required
+                   id='description'
+                   name='description'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.description' />
+                <label for='description'>توضیحات</label>
+            </div> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!placementEditUI.valid'
+                  (onSave)='Save(placementEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

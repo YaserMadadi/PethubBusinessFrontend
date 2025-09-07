@@ -1,0 +1,105 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='طرح تشویقی'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(promotionEditUI)'
+                              (editButtonClick)='editRecord(promotionEditUI)'
+                              (deleteButtonClick)='deleteRecord(promotionDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>نوع آگهی</th>
+						<th>عنوان</th>
+				<!-- From -->
+						<th>از تاریخ</th>
+				<!-- To -->
+						<th>تا تاریخ</th>
+						<th>درصد افزایش مدت زمان</th>
+						<th>وضعیت</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th>
+                                <lookup [items]='advertisementTypeLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='advertisementTypeLinker.filterable'
+                                        [(ngModel)]='filterInstance.advertisementType'
+                                        [(selectedItem)]='filterInstance.advertisementType'
+                                        (onSeek)='advertisementTypeLinker.onSeek($event)'
+                                        (onInit)='advertisementTypeLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.title'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو عنوان' /></th>
+							<th><!-- From --></th>
+							<th><!-- To --></th>
+							<th><input type='number'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.extraDurationFactor'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو درصد افزایش مدت زمان' /></th>
+							<th><input type='checkbox'
+                                       [(ngModel)]='filterInstance.isActive'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو وضعیت' /></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(promotion of list$ | async; track promotion; let i = $index) {
+                        <tr (click)='onSelect(promotion)'
+                            (dblclick)='onDoubleClick(promotionEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == promotion.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ promotion.advertisementType?.descriptor }}</td>
+							<td>{{ promotion.title }}</td>
+							<td>{{ promotion.from| date:"fullDate" }}</td>
+							<td>{{ promotion.to| date:"fullDate" }}</td>
+							<td>{{ promotion.extraDurationFactor | number }}</td>
+							<td width='100px'>
+                                <input type='checkbox' 
+                                       [checked]='promotion.isActive' 
+                                       disabled />
+                            </td>
+                            <td>
+                                <row-buttons route='/core/promotion'
+                                             (onEdit)='editRecord(promotionEditUI, promotion)'
+                                             [id]='promotion.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<core-promotion-edit #promotionEditUI
+                 (onClosed)='onEditClosed($event)' />
+<core-promotion-delete #promotionDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+<core-advertisementPlan-edit #advertisementPlanEditUI
+                        [promotionLocked]='true' />

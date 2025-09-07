@@ -1,0 +1,49 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='تخفیفات'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='عنوان'>
+                            {{ currentInstance.title  }}
+                        </presenter-textbox>
+						<presenter-textbox title='توضیحات'>
+                            {{ currentInstance.description  }}
+                        </presenter-textbox>
+						<presenter-textbox title='نوع تخفیف'>
+                            {{ currentInstance.discountType?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='مقدار'>
+                            {{ currentInstance.value  }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                
+                <c-tabs [activeItemKey]="'discountCredit'"
+                        class="m-3 detail-tabs">
+                    <c-tabs-list variant="tabs">
+                        
+                        <button cTab
+                                itemKey='discountCredit'
+                                (dblclick)='navigateTo("trade/discountCredit")'>تخفیفات اختصاص یافته</button>
+                    </c-tabs-list>
+                    <c-tabs-content>
+                        
+                        <c-tab-panel class='p-3'
+                                     itemKey='discountCredit'>
+                            <trade-discount-discountCredit-detail [discount]='currentInstance' />
+                        </c-tab-panel>
+                    </c-tabs-content>
+                </c-tabs>
+            </div>
+        </div>
+    </div>
+</div>
+

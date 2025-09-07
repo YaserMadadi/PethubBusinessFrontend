@@ -1,0 +1,67 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='وضعیت های پرداخت'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(statusEditUI)'
+                              (editButtonClick)='editRecord(statusEditUI)'
+                              (deleteButtonClick)='deleteRecord(statusDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>عنوان</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.title'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو عنوان' /></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(status of list$ | async; track status; let i = $index) {
+                        <tr (click)='onSelect(status)'
+                            (dblclick)='onDoubleClick(statusEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == status.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ status.title }}</td>
+                            <td>
+                                <row-buttons route='/core/status'
+                                             (onEdit)='editRecord(statusEditUI, status)'
+                                             [id]='status.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<core-status-edit #statusEditUI
+                 (onClosed)='onEditClosed($event)' />
+<core-status-delete #statusDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+<core-advertisementPlan-edit #advertisementPlanEditUI
+                        [statusLocked]='true' />

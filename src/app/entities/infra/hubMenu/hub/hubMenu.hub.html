@@ -1,0 +1,156 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='Hub Menu'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(hubMenuEditUI)'
+                              (editButtonClick)='editRecord(hubMenuEditUI)'
+                              (deleteButtonClick)='deleteRecord(hubMenuDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>Parent Entity</th>
+						<th>Parent Entity</th>
+						<th>Parent Column</th>
+						<th>Referenced Entity</th>
+						<th>Referenced Entity</th>
+						<th>Referenced Column</th>
+						<th>Add Method</th>
+						<th>Add Title</th>
+						<th>Add Method Is Active</th>
+						<th>Navigation Url</th>
+						<th>Navigation Title</th>
+						<th>Navigation Is Active</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th><input type='number'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.parentEntity_Id'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Parent Entity' /></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.parentEntity'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Parent Entity' /></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.parentColumn'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Parent Column' /></th>
+							<th><input type='number'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.referencedEntity_Id'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Referenced Entity' /></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.referencedEntity'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Referenced Entity' /></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.referencedColumn'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Referenced Column' /></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.addMethod'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Add Method' /></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.addTitle'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Add Title' /></th>
+							<th><input type='checkbox'
+                                       [(ngModel)]='filterInstance.addMethodIsActive'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Add Method Is Active' /></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.navigationUrl'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Navigation Url' /></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.navigationTitle'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Navigation Title' /></th>
+							<th><input type='checkbox'
+                                       [(ngModel)]='filterInstance.navigationIsActive'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Navigation Is Active' /></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(hubMenu of list$ | async; track hubMenu; let i = $index) {
+                        <tr (click)='onSelect(hubMenu)'
+                            (dblclick)='onDoubleClick(hubMenuEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == hubMenu.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ hubMenu.parentEntity_Id | number }}</td>
+							<td>{{ hubMenu.parentEntity }}</td>
+							<td>{{ hubMenu.parentColumn }}</td>
+							<td>{{ hubMenu.referencedEntity_Id | number }}</td>
+							<td>{{ hubMenu.referencedEntity }}</td>
+							<td>{{ hubMenu.referencedColumn }}</td>
+							<td>{{ hubMenu.addMethod }}</td>
+							<td>{{ hubMenu.addTitle }}</td>
+							<td width='100px'>
+                                <input type='checkbox' 
+                                       [checked]='hubMenu.addMethodIsActive' 
+                                       disabled />
+                            </td>
+							<td>{{ hubMenu.navigationUrl }}</td>
+							<td>{{ hubMenu.navigationTitle }}</td>
+							<td width='100px'>
+                                <input type='checkbox' 
+                                       [checked]='hubMenu.navigationIsActive' 
+                                       disabled />
+                            </td>
+                            <td>
+                                <row-buttons route='/infra/hubMenu'
+                                             (onEdit)='editRecord(hubMenuEditUI, hubMenu)'
+                                             [id]='hubMenu.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<infra-hubMenu-edit #hubMenuEditUI
+                 (onClosed)='onEditClosed($event)' />
+<infra-hubMenu-delete #hubMenuDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+

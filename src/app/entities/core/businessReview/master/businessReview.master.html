@@ -1,0 +1,36 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='بازخورد بیزینس'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='پروفایل کاربر'>
+                            {{ currentInstance.userProfile?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='بیزینس'>
+                            {{ currentInstance.business?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='زمان'>
+                            {{ currentInstance.dateTime | date:"fullDate" }}
+                        </presenter-textbox>
+						<presenter-textbox title='امتیاز'>
+                            {{ currentInstance.rate | number }}
+                        </presenter-textbox>
+						<presenter-textbox title='توضیحات'>
+                            {{ currentInstance.comment  }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                <!-- // there is no detail tab -->
+            </div>
+        </div>
+    </div>
+</div>
+

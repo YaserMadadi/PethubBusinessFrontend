@@ -1,0 +1,32 @@
+
+<!-- Delete Form of [Core].[BusinessVerificationCode] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("BusinessVerificationCode")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #businessVerificationCodeDeleteUI='ngForm'
+          (ngSubmit)='onDelete(businessVerificationCodeDeleteUI)'>
+        <div class='container'>
+            <presenter name='businessOwnerProfile_Id'
+                       title='پروفایل صاحب بیزینس : '
+                       [value]='currentInstance.businessOwnerProfile!.descriptor' />
+			<presenter name='verificationType_Id'
+                       title='نوع تایید : '
+                       [value]='currentInstance.verificationType!.descriptor' />
+			<presenter name='code'
+                       title='کد : '
+                       [value]='currentInstance.code' />
+			<presenter name='generateTime'
+                       title='زمان تولید : '
+                       [value]='currentInstance.generateTime | date:"fullDate"' />
+			<presenter name='expireTime'
+                       title='زمان انقضا : '
+                       [value]='currentInstance.expireTime | date:"fullDate"' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(businessVerificationCodeDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

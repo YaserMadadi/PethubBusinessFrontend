@@ -1,0 +1,90 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='زیرگروه بیزینس'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(subCategoryEditUI)'
+                              (editButtonClick)='editRecord(subCategoryEditUI)'
+                              (deleteButtonClick)='deleteRecord(subCategoryDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>گروه بیزینس</th>
+						<th>عنوان</th>
+						<th>وضعیت</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th>
+                                <lookup [items]='categoryLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='categoryLinker.filterable'
+                                        [(ngModel)]='filterInstance.category'
+                                        [(selectedItem)]='filterInstance.category'
+                                        (onSeek)='categoryLinker.onSeek($event)'
+                                        (onInit)='categoryLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.title'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو عنوان' /></th>
+							<th><input type='checkbox'
+                                       [(ngModel)]='filterInstance.isActive'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو وضعیت' /></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(subCategory of list$ | async; track subCategory; let i = $index) {
+                        <tr (click)='onSelect(subCategory)'
+                            (dblclick)='onDoubleClick(subCategoryEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == subCategory.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ subCategory.category?.descriptor }}</td>
+							<td>{{ subCategory.title }}</td>
+							<td width='100px'>
+                                <input type='checkbox' 
+                                       [checked]='subCategory.isActive' 
+                                       disabled />
+                            </td>
+                            <td>
+                                <row-buttons route='/core/subCategory'
+                                             (onEdit)='editRecord(subCategoryEditUI, subCategory)'
+                                             [id]='subCategory.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<core-subCategory-edit #subCategoryEditUI
+                 (onClosed)='onEditClosed($event)' />
+<core-subCategory-delete #subCategoryDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+<core-industry-edit #industryEditUI
+                        [subCategoryLocked]='true' />

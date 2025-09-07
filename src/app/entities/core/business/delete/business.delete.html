@@ -1,0 +1,56 @@
+
+<!-- Delete Form of [Core].[Business] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("Business")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #businessDeleteUI='ngForm'
+          (ngSubmit)='onDelete(businessDeleteUI)'>
+        <div class='container'>
+            <presenter name='title'
+                       title='عنوان : '
+                       [value]='currentInstance.title' />
+			<presenter name='businessOwnerProfile_Id'
+                       title='پروفایل صاحب بیزینس : '
+                       [value]='currentInstance.businessOwnerProfile!.descriptor' />
+			<presenter name='industry_Id'
+                       title='صنعت : '
+                       [value]='currentInstance.industry!.descriptor' />
+			<presenter name='city_Id'
+                       title='شهر : '
+                       [value]='currentInstance.city!.descriptor' />
+			<presenter name='address'
+                       title='آدرس : '
+                       [value]='currentInstance.address' />
+			<presenter name='googleMap'
+                       title='نقشه : '
+                       [value]='currentInstance.googleMap' />
+			<presenter name='postalCode'
+                       title='کد پستی : '
+                       [value]='currentInstance.postalCode' />
+			<presenter name='webSite'
+                       title='آدرس وب سایت : '
+                       [value]='currentInstance.webSite' />
+			<presenter name='phoneNumber'
+                       title='شماره تماس : '
+                       [value]='currentInstance.phoneNumber' />
+			<presenter name='rateCount'
+                       title='تعداد امتیاز : '
+                       [value]='currentInstance.rateCount | number' />
+			<presenter name='rateValue'
+                       title='امتیاز : '
+                       [value]='currentInstance.rateValue | number' />
+			<presenter name='keyWordCount'
+                       title='تعداد کلمات کلیدی : '
+                       [value]='currentInstance.keyWordCount | number' />
+			<presenter name='branchCount'
+                       title='تعداد شعب : '
+                       [value]='currentInstance.branchCount | number' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(businessDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

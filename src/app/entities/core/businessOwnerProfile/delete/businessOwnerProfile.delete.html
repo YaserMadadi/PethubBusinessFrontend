@@ -1,0 +1,50 @@
+
+<!-- Delete Form of [Core].[BusinessOwnerProfile] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("BusinessOwnerProfile")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #businessOwnerProfileDeleteUI='ngForm'
+          (ngSubmit)='onDelete(businessOwnerProfileDeleteUI)'>
+        <div class='container'>
+            <presenter name='userCredential_Id'
+                       title='User Credential : '
+                       [value]='currentInstance.userCredential!.descriptor' />
+			<presenter name='code'
+                       title='شماره : '
+                       [value]='currentInstance.code | number' />
+			<presenter name='gender_Id'
+                       title='جنسیت : '
+                       [value]='currentInstance.gender!.descriptor' />
+			<presenter name='firstName'
+                       title='نام : '
+                       [value]='currentInstance.firstName' />
+			<presenter name='lastName'
+                       title='نام خانوادگی : '
+                       [value]='currentInstance.lastName' />
+			<presenter name='email'
+                       title='آدرس ایمیل : '
+                       [value]='currentInstance.email' />
+			<presenter name='phoneNumber'
+                       title='شماره تماس : '
+                       [value]='currentInstance.phoneNumber' />
+			<presenter name='aboutMe'
+                       title='About Me : '
+                       [value]='currentInstance.aboutMe' />
+			<presenter name='emailIsVerified'
+                       title='وضعیت تایید ایمیل : '
+                       [value]='currentInstance.emailIsVerified | isActive' />
+			<presenter name='phoneNumberIsVerified'
+                       title='وضعیت تایید شماره تماس : '
+                       [value]='currentInstance.phoneNumberIsVerified | isActive' />
+			<presenter name='isActive'
+                       title='Is Active : '
+                       [value]='currentInstance.isActive | isActive' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(businessOwnerProfileDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

@@ -1,0 +1,59 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='پرسنل'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='User Credential'>
+                            {{ currentInstance.userCredential?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='جنسیت'>
+                            {{ currentInstance.gender?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='نام'>
+                            {{ currentInstance.firstName  }}
+                        </presenter-textbox>
+						<presenter-textbox title='نام خانوادگی'>
+                            {{ currentInstance.lastName  }}
+                        </presenter-textbox>
+						<presenter-textbox title='آدرس ایمیل'>
+                            {{ currentInstance.email  }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                
+                <c-tabs [activeItemKey]="'staffPermission'"
+                        class="m-3 detail-tabs">
+                    <c-tabs-list variant="tabs">
+                        
+                        <button cTab
+                                itemKey='staffPermission'
+                                (dblclick)='navigateTo("core/staffPermission")'>مجوز پرسنل</button>
+                        <button cTab
+                                itemKey='staffRole'
+                                (dblclick)='navigateTo("core/staffRole")'>گروه های کاربری پرسنل</button>
+                    </c-tabs-list>
+                    <c-tabs-content>
+                        
+                        <c-tab-panel class='p-3'
+                                     itemKey='staffPermission'>
+                            <core-staff-staffPermission-detail [staff]='currentInstance' />
+                        </c-tab-panel>
+                        <c-tab-panel class='p-3'
+                                     itemKey='staffRole'>
+                            <core-staff-staffRole-detail [staff]='currentInstance' />
+                        </c-tab-panel>
+                    </c-tabs-content>
+                </c-tabs>
+            </div>
+        </div>
+    </div>
+</div>
+

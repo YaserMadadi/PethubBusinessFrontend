@@ -1,0 +1,94 @@
+
+<!-- Edit Form of [Core].[BusinessOwnerMessage] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("Business Owner Message")'
+           (onClosed)='closed(false)'>
+    <form #businessOwnerMessageEditUI='ngForm'
+          (ngSubmit)='Save(businessOwnerMessageEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- Business Owner Profile -->
+            <div class='mb-3'>
+                <lookup #businessOwnerProfile
+                        required
+                        name='businessOwnerProfile'
+                        label='Business Owner Profile : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='businessOwnerProfileLinker.list$ | async'
+                        [locked]='businessOwnerProfileLinker.locked'
+                        [filterable]='businessOwnerProfileLinker.filterable'
+                        [(ngModel)]='currentInstance.businessOwnerProfile'
+                        [(selectedItem)]='currentInstance.businessOwnerProfile'
+                        (onSeek)='businessOwnerProfileLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Title -->
+            <div class='form-floating mb-3'>
+                <input #title
+                   required
+                   id='title'
+                   name='title'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.title' />
+                <label for='title'>Title</label>
+            </div> 
+				<!-- Context -->
+            <div class='form-floating mb-3'>
+                <textarea #context
+                       id='context'
+                       name='context'
+                       class='form-control'
+                       rows='3'
+                       [(ngModel)]='currentInstance.context' ></textarea>
+                <label for='context'>Context</label>
+            </div> 
+				<!-- Message Type -->
+            <div class='mb-3'>
+                <lookup #messageType
+                        required
+                        name='messageType'
+                        label='Message Type : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='messageTypeLinker.list$ | async'
+                        [locked]='messageTypeLinker.locked'
+                        [filterable]='messageTypeLinker.filterable'
+                        [(ngModel)]='currentInstance.messageType'
+                        [(selectedItem)]='currentInstance.messageType'
+                        (onSeek)='messageTypeLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- SendDate -->
+            <!-- <div class='form-floating mb-3'>
+                <input #sendDate
+                   required
+                   id='sendDate'
+                   name='sendDate'
+                   class='form-control'
+                   type='datetime'
+                   [(ngModel)]='currentInstance.sendDate' />
+                <label for='sendDate'>Send Date</label>
+            </div> --> 
+				<!-- ViewDate -->
+            <!-- <div class='form-floating mb-3'>
+                <input #viewDate
+                   required
+                   id='viewDate'
+                   name='viewDate'
+                   class='form-control'
+                   type='datetime'
+                   [(ngModel)]='currentInstance.viewDate' />
+                <label for='viewDate'>View Date</label>
+            </div> --> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!businessOwnerMessageEditUI.valid'
+                  (onSave)='Save(businessOwnerMessageEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

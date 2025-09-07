@@ -1,0 +1,35 @@
+
+<!-- Delete Form of [Trade].[Invoice] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("Invoice")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #invoiceDeleteUI='ngForm'
+          (ngSubmit)='onDelete(invoiceDeleteUI)'>
+        <div class='container'>
+            <presenter name='dateTime'
+                       title='زمان : '
+                       [value]='currentInstance.dateTime | date:"fullDate"' />
+			<presenter name='advertisementPlan_Id'
+                       title='پلن آگهی : '
+                       [value]='currentInstance.advertisementPlan!.descriptor' />
+			<presenter name='planPrice'
+                       title='مبلغ پلن : '
+                       [value]='currentInstance.planPrice ' />
+			<presenter name='discountPrice'
+                       title='مبلغ تخفیف : '
+                       [value]='currentInstance.discountPrice ' />
+			<presenter name='payableAmount'
+                       title='مبلغ قابل پرداخت : '
+                       [value]='currentInstance.payableAmount ' />
+			<presenter name='isPaid'
+                       title='وضعیت پرداخت : '
+                       [value]='currentInstance.isPaid | have:"Paid":"UnPaid"' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(invoiceDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

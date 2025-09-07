@@ -1,0 +1,26 @@
+
+<!-- Delete Form of [Core].[Category] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("Category")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #categoryDeleteUI='ngForm'
+          (ngSubmit)='onDelete(categoryDeleteUI)'>
+        <div class='container'>
+            <presenter name='title'
+                       title='عنوان : '
+                       [value]='currentInstance.title' />
+			<presenter name='description'
+                       title='توضیحات : '
+                       [value]='currentInstance.description' />
+			<presenter name='isActive'
+                       title='وضعیت : '
+                       [value]='currentInstance.isActive | isActive' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(categoryDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

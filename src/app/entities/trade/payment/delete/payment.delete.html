@@ -1,0 +1,41 @@
+
+<!-- Delete Form of [Trade].[Payment] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("Payment")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #paymentDeleteUI='ngForm'
+          (ngSubmit)='onDelete(paymentDeleteUI)'>
+        <div class='container'>
+            <presenter name='invoice_Id'
+                       title='فاکتور : '
+                       [value]='currentInstance.invoice!.descriptor' />
+			<presenter name='paymentType_Id'
+                       title='نوع پرداخت : '
+                       [value]='currentInstance.paymentType!.descriptor' />
+			<presenter name='transactionTime'
+                       title='زمان تراکنش : '
+                       [value]='currentInstance.transactionTime | date:"fullDate"' />
+			<presenter name='amount'
+                       title='مبلغ تراکنش : '
+                       [value]='currentInstance.amount ' />
+			<presenter name='paymentStatus_Id'
+                       title='وضعیت پرداخت : '
+                       [value]='currentInstance.paymentStatus!.descriptor' />
+			<presenter name='isPaid'
+                       title='پرداخت شده : '
+                       [value]='currentInstance.isPaid | have:"Paid":"UnPaid"' />
+			<presenter name='referenceNumber'
+                       title='شماره مرجع : '
+                       [value]='currentInstance.referenceNumber' />
+			<presenter name='description'
+                       title='توضیحات : '
+                       [value]='currentInstance.description' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(paymentDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

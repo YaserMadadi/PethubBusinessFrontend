@@ -1,0 +1,91 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='پروفایل صاحب بیزینس'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='User Credential'>
+                            {{ currentInstance.userCredential?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='شماره'>
+                            {{ currentInstance.code | number }}
+                        </presenter-textbox>
+						<presenter-textbox title='جنسیت'>
+                            {{ currentInstance.gender?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='نام'>
+                            {{ currentInstance.firstName  }}
+                        </presenter-textbox>
+						<presenter-textbox title='نام خانوادگی'>
+                            {{ currentInstance.lastName  }}
+                        </presenter-textbox>
+						<presenter-textbox title='آدرس ایمیل'>
+                            {{ currentInstance.email  }}
+                        </presenter-textbox>
+						<presenter-textbox title='شماره تماس'>
+                            {{ currentInstance.phoneNumber  }}
+                        </presenter-textbox>
+						<presenter-textbox title='About Me'>
+                            {{ currentInstance.aboutMe  }}
+                        </presenter-textbox>
+						<presenter-textbox title='وضعیت تایید ایمیل'>
+                            {{ currentInstance.emailIsVerified | isActive }}
+                        </presenter-textbox>
+						<presenter-textbox title='وضعیت تایید شماره تماس'>
+                            {{ currentInstance.phoneNumberIsVerified | isActive }}
+                        </presenter-textbox>
+						<presenter-textbox title='Is Active'>
+                            {{ currentInstance.isActive | isActive }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                
+                <c-tabs [activeItemKey]="'business'"
+                        class="m-3 detail-tabs">
+                    <c-tabs-list variant="tabs">
+                        
+                        <button cTab
+                                itemKey='business'
+                                (dblclick)='navigateTo("core/business")'>بیزینس</button>
+                        <button cTab
+                                itemKey='businessOwnerMessage'
+                                (dblclick)='navigateTo("core/businessOwnerMessage")'>Business Owner Message</button>
+                        <button cTab
+                                itemKey='businessVerificationCode'
+                                (dblclick)='navigateTo("core/businessVerificationCode")'>Business Verification Code</button>
+                        <button cTab
+                                itemKey='discountCredit'
+                                (dblclick)='navigateTo("trade/discountCredit")'>تخفیفات اختصاص یافته</button>
+                    </c-tabs-list>
+                    <c-tabs-content>
+                        
+                        <c-tab-panel class='p-3'
+                                     itemKey='business'>
+                            <core-businessOwnerProfile-business-detail [businessOwnerProfile]='currentInstance' />
+                        </c-tab-panel>
+                        <c-tab-panel class='p-3'
+                                     itemKey='businessOwnerMessage'>
+                            <core-businessOwnerProfile-businessOwnerMessage-detail [businessOwnerProfile]='currentInstance' />
+                        </c-tab-panel>
+                        <c-tab-panel class='p-3'
+                                     itemKey='businessVerificationCode'>
+                            <core-businessOwnerProfile-businessVerificationCode-detail [businessOwnerProfile]='currentInstance' />
+                        </c-tab-panel>
+                        <c-tab-panel class='p-3'
+                                     itemKey='discountCredit'>
+                            <core-businessOwnerProfile-discountCredit-detail [businessOwnerProfile]='currentInstance' />
+                        </c-tab-panel>
+                    </c-tabs-content>
+                </c-tabs>
+            </div>
+        </div>
+    </div>
+</div>
+

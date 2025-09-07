@@ -1,0 +1,58 @@
+
+<!-- Edit Form of [Core].[SubCategory] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("زیرگروه بیزینس")'
+           (onClosed)='closed(false)'>
+    <form #subCategoryEditUI='ngForm'
+          (ngSubmit)='Save(subCategoryEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- گروه بیزینس -->
+            <div class='mb-3'>
+                <lookup #category
+                        required
+                        name='category'
+                        label='گروه بیزینس : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='categoryLinker.list$ | async'
+                        [locked]='categoryLinker.locked'
+                        [filterable]='categoryLinker.filterable'
+                        [(ngModel)]='currentInstance.category'
+                        [(selectedItem)]='currentInstance.category'
+                        (onSeek)='categoryLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Title -->
+            <div class='form-floating mb-3'>
+                <input #title
+                   required
+                   id='title'
+                   name='title'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.title' />
+                <label for='title'>عنوان</label>
+            </div> 
+				<!-- IsActive -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsActive'
+                       name='IsActive'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isActive' />
+                <label class='form-check-label' for='IsActive'>
+                    وضعیت
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!subCategoryEditUI.valid'
+                  (onSave)='Save(subCategoryEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

@@ -1,0 +1,131 @@
+
+<!-- Edit Form of [Infra].[HubMenu] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("Hub Menu")'
+           (onClosed)='closed(false)'>
+    <form #hubMenuEditUI='ngForm'
+          (ngSubmit)='Save(hubMenuEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- ParentEntity_Id -->
+            <div class='form-floating mb-3'>
+                <input #parentEntity_Id
+                   required
+                   id='parentEntity_Id'
+                   name='parentEntity_Id'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.parentEntity_Id' />
+                <label for='parentEntity_Id'>Parent Entity</label>
+            </div> 
+				<!-- ParentColumn -->
+            <div class='form-floating mb-3'>
+                <input #parentColumn
+                   required
+                   id='parentColumn'
+                   name='parentColumn'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.parentColumn' />
+                <label for='parentColumn'>Parent Column</label>
+            </div> 
+				<!-- ReferencedEntity_Id -->
+            <div class='form-floating mb-3'>
+                <input #referencedEntity_Id
+                   required
+                   id='referencedEntity_Id'
+                   name='referencedEntity_Id'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.referencedEntity_Id' />
+                <label for='referencedEntity_Id'>Referenced Entity</label>
+            </div> 
+				<!-- ReferencedColumn -->
+            <div class='form-floating mb-3'>
+                <input #referencedColumn
+                   required
+                   id='referencedColumn'
+                   name='referencedColumn'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.referencedColumn' />
+                <label for='referencedColumn'>Referenced Column</label>
+            </div> 
+				<!-- AddMethod -->
+            <div class='form-floating mb-3'>
+                <input #addMethod
+                   required
+                   id='addMethod'
+                   name='addMethod'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.addMethod' />
+                <label for='addMethod'>Add Method</label>
+            </div> 
+				<!-- AddTitle -->
+            <div class='form-floating mb-3'>
+                <input #addTitle
+                   required
+                   id='addTitle'
+                   name='addTitle'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.addTitle' />
+                <label for='addTitle'>Add Title</label>
+            </div> 
+				<!-- AddMethodIsActive -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='AddMethodIsActive'
+                       name='AddMethodIsActive'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.addMethodIsActive' />
+                <label class='form-check-label' for='AddMethodIsActive'>
+                    Add Method Is Active
+                </label>
+            </div>
+				<!-- NavigationUrl -->
+            <div class='form-floating mb-3'>
+                <input #navigationUrl
+                   required
+                   id='navigationUrl'
+                   name='navigationUrl'
+                   class='form-control'
+                   type='url'
+                   [(ngModel)]='currentInstance.navigationUrl' />
+                <label for='navigationUrl'>Navigation Url</label>
+            </div> 
+				<!-- NavigationTitle -->
+            <div class='form-floating mb-3'>
+                <input #navigationTitle
+                   required
+                   id='navigationTitle'
+                   name='navigationTitle'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.navigationTitle' />
+                <label for='navigationTitle'>Navigation Title</label>
+            </div> 
+				<!-- NavigationIsActive -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='NavigationIsActive'
+                       name='NavigationIsActive'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.navigationIsActive' />
+                <label class='form-check-label' for='NavigationIsActive'>
+                    Navigation Is Active
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!hubMenuEditUI.valid'
+                  (onSave)='Save(hubMenuEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

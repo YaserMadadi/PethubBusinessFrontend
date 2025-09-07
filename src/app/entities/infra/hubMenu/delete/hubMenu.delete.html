@@ -1,0 +1,53 @@
+
+<!-- Delete Form of [Infra].[HubMenu] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("HubMenu")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #hubMenuDeleteUI='ngForm'
+          (ngSubmit)='onDelete(hubMenuDeleteUI)'>
+        <div class='container'>
+            <presenter name='parentEntity_Id'
+                       title='Parent Entity : '
+                       [value]='currentInstance.parentEntity_Id | number' />
+			<presenter name='parentEntity'
+                       title='Parent Entity : '
+                       [value]='currentInstance.parentEntity' />
+			<presenter name='parentColumn'
+                       title='Parent Column : '
+                       [value]='currentInstance.parentColumn' />
+			<presenter name='referencedEntity_Id'
+                       title='Referenced Entity : '
+                       [value]='currentInstance.referencedEntity_Id | number' />
+			<presenter name='referencedEntity'
+                       title='Referenced Entity : '
+                       [value]='currentInstance.referencedEntity' />
+			<presenter name='referencedColumn'
+                       title='Referenced Column : '
+                       [value]='currentInstance.referencedColumn' />
+			<presenter name='addMethod'
+                       title='Add Method : '
+                       [value]='currentInstance.addMethod' />
+			<presenter name='addTitle'
+                       title='Add Title : '
+                       [value]='currentInstance.addTitle' />
+			<presenter name='addMethodIsActive'
+                       title='Add Method Is Active : '
+                       [value]='currentInstance.addMethodIsActive | isActive' />
+			<presenter name='navigationUrl'
+                       title='Navigation Url : '
+                       [value]='currentInstance.navigationUrl' />
+			<presenter name='navigationTitle'
+                       title='Navigation Title : '
+                       [value]='currentInstance.navigationTitle' />
+			<presenter name='navigationIsActive'
+                       title='Navigation Is Active : '
+                       [value]='currentInstance.navigationIsActive | isActive' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(hubMenuDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

@@ -1,0 +1,35 @@
+
+<!-- Delete Form of [Core].[BusinessOwnerMessage] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("BusinessOwnerMessage")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #businessOwnerMessageDeleteUI='ngForm'
+          (ngSubmit)='onDelete(businessOwnerMessageDeleteUI)'>
+        <div class='container'>
+            <presenter name='businessOwnerProfile_Id'
+                       title='Business Owner Profile : '
+                       [value]='currentInstance.businessOwnerProfile!.descriptor' />
+			<presenter name='title'
+                       title='Title : '
+                       [value]='currentInstance.title' />
+			<presenter name='context'
+                       title='Context : '
+                       [value]='currentInstance.context' />
+			<presenter name='messageType_Id'
+                       title='Message Type : '
+                       [value]='currentInstance.messageType!.descriptor' />
+			<presenter name='sendDate'
+                       title='Send Date : '
+                       [value]='currentInstance.sendDate | date:"fullDate"' />
+			<presenter name='viewDate'
+                       title='View Date : '
+                       [value]='currentInstance.viewDate | date:"fullDate"' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(businessOwnerMessageDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

@@ -1,0 +1,58 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='طرح تشویقی'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='نوع آگهی'>
+                            {{ currentInstance.advertisementType?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='عنوان'>
+                            {{ currentInstance.title  }}
+                        </presenter-textbox>
+						<presenter-textbox title='از تاریخ'>
+                            {{ currentInstance.from | date:"fullDate" }}
+                        </presenter-textbox>
+						<presenter-textbox title='تا تاریخ'>
+                            {{ currentInstance.to | date:"fullDate" }}
+                        </presenter-textbox>
+						<presenter-textbox title='درصد افزایش مدت زمان'>
+                            {{ currentInstance.extraDurationFactor | number }}
+                        </presenter-textbox>
+						<presenter-textbox title='وضعیت'>
+                            {{ currentInstance.isActive | isActive }}
+                        </presenter-textbox>
+						<presenter-textbox title='توضیحات'>
+                            {{ currentInstance.description  }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                
+                <c-tabs [activeItemKey]="'advertisementPlan'"
+                        class="m-3 detail-tabs">
+                    <c-tabs-list variant="tabs">
+                        
+                        <button cTab
+                                itemKey='advertisementPlan'
+                                (dblclick)='navigateTo("core/advertisementPlan")'>پلن آگهی</button>
+                    </c-tabs-list>
+                    <c-tabs-content>
+                        
+                        <c-tab-panel class='p-3'
+                                     itemKey='advertisementPlan'>
+                            <core-promotion-advertisementPlan-detail [promotion]='currentInstance' />
+                        </c-tab-panel>
+                    </c-tabs-content>
+                </c-tabs>
+            </div>
+        </div>
+    </div>
+</div>
+

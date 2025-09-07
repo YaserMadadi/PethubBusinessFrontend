@@ -1,0 +1,109 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='فاکتور'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(invoiceEditUI)'
+                              (editButtonClick)='editRecord(invoiceEditUI)'
+                              (deleteButtonClick)='deleteRecord(invoiceDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+				<!-- DateTime -->
+						<th>زمان</th>
+						<th>پلن آگهی</th>
+						<th>مبلغ پلن</th>
+						<th>مبلغ تخفیف</th>
+						<th>مبلغ قابل پرداخت</th>
+						<th>وضعیت پرداخت</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th><!-- DateTime --></th>
+							<th>
+                                <lookup [items]='advertisementPlanLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='advertisementPlanLinker.filterable'
+                                        [(ngModel)]='filterInstance.advertisementPlan'
+                                        [(selectedItem)]='filterInstance.advertisementPlan'
+                                        (onSeek)='advertisementPlanLinker.onSeek($event)'
+                                        (onInit)='advertisementPlanLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th><input type='number'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.planPrice'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو مبلغ پلن' /></th>
+							<th><input type='number'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.discountPrice'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو مبلغ تخفیف' /></th>
+							<th><input type='number'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.payableAmount'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو مبلغ قابل پرداخت' /></th>
+							<th><input type='checkbox'
+                                       [(ngModel)]='filterInstance.isPaid'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو وضعیت پرداخت' /></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(invoice of list$ | async; track invoice; let i = $index) {
+                        <tr (click)='onSelect(invoice)'
+                            (dblclick)='onDoubleClick(invoiceEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == invoice.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ invoice.dateTime| date:"fullDate" }}</td>
+							<td>{{ invoice.advertisementPlan?.descriptor }}</td>
+							<td>{{ invoice.planPrice }}</td>
+							<td>{{ invoice.discountPrice }}</td>
+							<td>{{ invoice.payableAmount }}</td>
+							<td width='100px'>
+                                <input type='checkbox' 
+                                       [checked]='invoice.isPaid' 
+                                       disabled />
+                            </td>
+                            <td>
+                                <row-buttons route='/trade/invoice'
+                                             (onEdit)='editRecord(invoiceEditUI, invoice)'
+                                             [id]='invoice.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<trade-invoice-edit #invoiceEditUI
+                 (onClosed)='onEditClosed($event)' />
+<trade-invoice-delete #invoiceDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+<trade-applyDiscountCredit-edit #applyDiscountCreditEditUI
+                        [invoiceLocked]='true' />
+		<trade-payment-edit #paymentEditUI
+                        [invoiceLocked]='true' />

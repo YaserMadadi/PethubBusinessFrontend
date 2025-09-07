@@ -1,0 +1,29 @@
+
+<!-- Delete Form of [Core].[StaffRoleSuspension] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("StaffRoleSuspension")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #staffRoleSuspensionDeleteUI='ngForm'
+          (ngSubmit)='onDelete(staffRoleSuspensionDeleteUI)'>
+        <div class='container'>
+            <presenter name='staffRole_Id'
+                       title='مشخصات عضویت در گروه : '
+                       [value]='currentInstance.staffRole!.descriptor' />
+			<presenter name='time'
+                       title='زمان عضویت : '
+                       [value]='currentInstance.time | date:"fullDate"' />
+			<presenter name='description'
+                       title='توضیحات : '
+                       [value]='currentInstance.description' />
+			<presenter name='isSolved'
+                       title='وضعیت : '
+                       [value]='currentInstance.isSolved | isActive' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(staffRoleSuspensionDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

@@ -1,0 +1,49 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='گروه های کاربری پرسنل'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='پرسنل'>
+                            {{ currentInstance.staff?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='گروه کاربری'>
+                            {{ currentInstance.role?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='تعلیق موقت'>
+                            {{ currentInstance.isSuspend | isActive }}
+                        </presenter-textbox>
+						<presenter-textbox title='تاریخ اعطای مجوز'>
+                            {{ currentInstance.assignDate | date:"fullDate" }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                
+                <c-tabs [activeItemKey]="'staffRoleSuspension'"
+                        class="m-3 detail-tabs">
+                    <c-tabs-list variant="tabs">
+                        
+                        <button cTab
+                                itemKey='staffRoleSuspension'
+                                (dblclick)='navigateTo("core/staffRoleSuspension")'>تعلیق عضویت در گروه</button>
+                    </c-tabs-list>
+                    <c-tabs-content>
+                        
+                        <c-tab-panel class='p-3'
+                                     itemKey='staffRoleSuspension'>
+                            <core-staffRole-staffRoleSuspension-detail [staffRole]='currentInstance' />
+                        </c-tab-panel>
+                    </c-tabs-content>
+                </c-tabs>
+            </div>
+        </div>
+    </div>
+</div>
+

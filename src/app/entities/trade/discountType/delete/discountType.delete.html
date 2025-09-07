@@ -1,0 +1,23 @@
+
+<!-- Delete Form of [Trade].[DiscountType] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("DiscountType")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #discountTypeDeleteUI='ngForm'
+          (ngSubmit)='onDelete(discountTypeDeleteUI)'>
+        <div class='container'>
+            <presenter name='title'
+                       title='عنوان : '
+                       [value]='currentInstance.title' />
+			<presenter name='isActive'
+                       title='Is Active : '
+                       [value]='currentInstance.isActive | isActive' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(discountTypeDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

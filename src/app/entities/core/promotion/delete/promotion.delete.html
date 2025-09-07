@@ -1,0 +1,38 @@
+
+<!-- Delete Form of [Core].[Promotion] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("Promotion")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #promotionDeleteUI='ngForm'
+          (ngSubmit)='onDelete(promotionDeleteUI)'>
+        <div class='container'>
+            <presenter name='advertisementType_Id'
+                       title='نوع آگهی : '
+                       [value]='currentInstance.advertisementType!.descriptor' />
+			<presenter name='title'
+                       title='عنوان : '
+                       [value]='currentInstance.title' />
+			<presenter name='from'
+                       title='از تاریخ : '
+                       [value]='currentInstance.from | date:"fullDate"' />
+			<presenter name='to'
+                       title='تا تاریخ : '
+                       [value]='currentInstance.to | date:"fullDate"' />
+			<presenter name='extraDurationFactor'
+                       title='درصد افزایش مدت زمان : '
+                       [value]='currentInstance.extraDurationFactor | number' />
+			<presenter name='isActive'
+                       title='وضعیت : '
+                       [value]='currentInstance.isActive | isActive' />
+			<presenter name='description'
+                       title='توضیحات : '
+                       [value]='currentInstance.description' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(promotionDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

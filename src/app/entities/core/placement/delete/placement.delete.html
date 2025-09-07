@@ -1,0 +1,29 @@
+
+<!-- Delete Form of [Core].[Placement] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("Placement")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #placementDeleteUI='ngForm'
+          (ngSubmit)='onDelete(placementDeleteUI)'>
+        <div class='container'>
+            <presenter name='title'
+                       title='عنوان : '
+                       [value]='currentInstance.title' />
+			<presenter name='minValue'
+                       title='کمینه : '
+                       [value]='currentInstance.minValue | number' />
+			<presenter name='maxValue'
+                       title='یشینه : '
+                       [value]='currentInstance.maxValue | number' />
+			<presenter name='description'
+                       title='توضیحات : '
+                       [value]='currentInstance.description' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(placementDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

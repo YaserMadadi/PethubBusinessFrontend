@@ -1,0 +1,29 @@
+
+<!-- Delete Form of [Core].[BusinessContact] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("BusinessContact")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #businessContactDeleteUI='ngForm'
+          (ngSubmit)='onDelete(businessContactDeleteUI)'>
+        <div class='container'>
+            <presenter name='business_Id'
+                       title='بیزینس : '
+                       [value]='currentInstance.business!.descriptor' />
+			<presenter name='contactType_Id'
+                       title='نوع کانال ارتباطی : '
+                       [value]='currentInstance.contactType!.descriptor' />
+			<presenter name='value'
+                       title='مقدار : '
+                       [value]='currentInstance.value' />
+			<presenter name='isVisible'
+                       title='وضعیت : '
+                       [value]='currentInstance.isVisible | isActive' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(businessContactDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

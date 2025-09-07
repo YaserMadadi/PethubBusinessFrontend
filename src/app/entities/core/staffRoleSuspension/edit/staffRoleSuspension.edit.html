@@ -1,0 +1,68 @@
+
+<!-- Edit Form of [Core].[StaffRoleSuspension] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("تعلیق عضویت در گروه")'
+           (onClosed)='closed(false)'>
+    <form #staffRoleSuspensionEditUI='ngForm'
+          (ngSubmit)='Save(staffRoleSuspensionEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- مشخصات عضویت در گروه -->
+            <div class='mb-3'>
+                <lookup #staffRole
+                        required
+                        name='staffRole'
+                        label='مشخصات عضویت در گروه : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='staffRoleLinker.list$ | async'
+                        [locked]='staffRoleLinker.locked'
+                        [filterable]='staffRoleLinker.filterable'
+                        [(ngModel)]='currentInstance.staffRole'
+                        [(selectedItem)]='currentInstance.staffRole'
+                        (onSeek)='staffRoleLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Time -->
+            <!-- <div class='form-floating mb-3'>
+                <input #time
+                   required
+                   id='time'
+                   name='time'
+                   class='form-control'
+                   type='datetime'
+                   [(ngModel)]='currentInstance.time' />
+                <label for='time'>زمان عضویت</label>
+            </div> --> 
+				<!-- Description -->
+            <div class='form-floating mb-3'>
+                <textarea #description
+                       id='description'
+                       name='description'
+                       class='form-control'
+                       rows='3'
+                       [(ngModel)]='currentInstance.description' ></textarea>
+                <label for='description'>توضیحات</label>
+            </div> 
+				<!-- IsSolved -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsSolved'
+                       name='IsSolved'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isSolved' />
+                <label class='form-check-label' for='IsSolved'>
+                    وضعیت
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!staffRoleSuspensionEditUI.valid'
+                  (onSave)='Save(staffRoleSuspensionEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

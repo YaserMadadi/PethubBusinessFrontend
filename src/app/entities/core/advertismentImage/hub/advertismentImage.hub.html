@@ -1,0 +1,96 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='Advertisment Image'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(advertismentImageEditUI)'
+                              (editButtonClick)='editRecord(advertismentImageEditUI)'
+                              (deleteButtonClick)='deleteRecord(advertismentImageDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>Advertisement</th>
+						<th>Image Url</th>
+						<th>Size</th>
+						<th>Is Active</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th>
+                                <lookup [items]='advertisementLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='advertisementLinker.filterable'
+                                        [(ngModel)]='filterInstance.advertisement'
+                                        [(selectedItem)]='filterInstance.advertisement'
+                                        (onSeek)='advertisementLinker.onSeek($event)'
+                                        (onInit)='advertisementLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.imageUrl'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Image Url' /></th>
+							<th><input type='number'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.size'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Size' /></th>
+							<th><input type='checkbox'
+                                       [(ngModel)]='filterInstance.isActive'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Is Active' /></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(advertismentImage of list$ | async; track advertismentImage; let i = $index) {
+                        <tr (click)='onSelect(advertismentImage)'
+                            (dblclick)='onDoubleClick(advertismentImageEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == advertismentImage.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ advertismentImage.advertisement?.descriptor }}</td>
+							<td>{{ advertismentImage.imageUrl }}</td>
+							<td>{{ advertismentImage.size | number }}</td>
+							<td width='100px'>
+                                <input type='checkbox' 
+                                       [checked]='advertismentImage.isActive' 
+                                       disabled />
+                            </td>
+                            <td>
+                                <row-buttons route='/core/advertismentImage'
+                                             (onEdit)='editRecord(advertismentImageEditUI, advertismentImage)'
+                                             [id]='advertismentImage.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<core-advertismentImage-edit #advertismentImageEditUI
+                 (onClosed)='onEditClosed($event)' />
+<core-advertismentImage-delete #advertismentImageDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+

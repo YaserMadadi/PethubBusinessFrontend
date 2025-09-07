@@ -1,0 +1,67 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='نوع کانال ارتباطی'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(contactTypeEditUI)'
+                              (editButtonClick)='editRecord(contactTypeEditUI)'
+                              (deleteButtonClick)='deleteRecord(contactTypeDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>عنوان</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.title'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو عنوان' /></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(contactType of list$ | async; track contactType; let i = $index) {
+                        <tr (click)='onSelect(contactType)'
+                            (dblclick)='onDoubleClick(contactTypeEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == contactType.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ contactType.title }}</td>
+                            <td>
+                                <row-buttons route='/core/contactType'
+                                             (onEdit)='editRecord(contactTypeEditUI, contactType)'
+                                             [id]='contactType.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<core-contactType-edit #contactTypeEditUI
+                 (onClosed)='onEditClosed($event)' />
+<core-contactType-delete #contactTypeDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+<core-businessContact-edit #businessContactEditUI
+                        [contactTypeLocked]='true' />

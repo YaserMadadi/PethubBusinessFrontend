@@ -1,0 +1,98 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='اعمال کد تخفیف'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(applyDiscountCreditEditUI)'
+                              (editButtonClick)='editRecord(applyDiscountCreditEditUI)'
+                              (deleteButtonClick)='deleteRecord(applyDiscountCreditDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>تخفیفات اختصاص یافته</th>
+						<th>فاکتور</th>
+				<!-- ApplyTime -->
+						<th>زمان اعمال</th>
+						<th>وضعیت</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th>
+                                <lookup [items]='discountCreditLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='discountCreditLinker.filterable'
+                                        [(ngModel)]='filterInstance.discountCredit'
+                                        [(selectedItem)]='filterInstance.discountCredit'
+                                        (onSeek)='discountCreditLinker.onSeek($event)'
+                                        (onInit)='discountCreditLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th>
+                                <lookup [items]='invoiceLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='invoiceLinker.filterable'
+                                        [(ngModel)]='filterInstance.invoice'
+                                        [(selectedItem)]='filterInstance.invoice'
+                                        (onSeek)='invoiceLinker.onSeek($event)'
+                                        (onInit)='invoiceLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th><!-- ApplyTime --></th>
+							<th><input type='checkbox'
+                                       [(ngModel)]='filterInstance.isApplied'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو وضعیت' /></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(applyDiscountCredit of list$ | async; track applyDiscountCredit; let i = $index) {
+                        <tr (click)='onSelect(applyDiscountCredit)'
+                            (dblclick)='onDoubleClick(applyDiscountCreditEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == applyDiscountCredit.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ applyDiscountCredit.discountCredit?.descriptor }}</td>
+							<td>{{ applyDiscountCredit.invoice?.descriptor }}</td>
+							<td>{{ applyDiscountCredit.applyTime| date:"fullDate" }}</td>
+							<td width='100px'>
+                                <input type='checkbox' 
+                                       [checked]='applyDiscountCredit.isApplied' 
+                                       disabled />
+                            </td>
+                            <td>
+                                <row-buttons route='/trade/applyDiscountCredit'
+                                             (onEdit)='editRecord(applyDiscountCreditEditUI, applyDiscountCredit)'
+                                             [id]='applyDiscountCredit.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<trade-applyDiscountCredit-edit #applyDiscountCreditEditUI
+                 (onClosed)='onEditClosed($event)' />
+<trade-applyDiscountCredit-delete #applyDiscountCreditDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+

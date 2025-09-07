@@ -1,0 +1,35 @@
+
+<!-- Delete Form of [Core].[BusinessBranch] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("BusinessBranch")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #businessBranchDeleteUI='ngForm'
+          (ngSubmit)='onDelete(businessBranchDeleteUI)'>
+        <div class='container'>
+            <presenter name='business_Id'
+                       title='بیزینس : '
+                       [value]='currentInstance.business!.descriptor' />
+			<presenter name='city_Id'
+                       title='شهر : '
+                       [value]='currentInstance.city!.descriptor' />
+			<presenter name='address'
+                       title='آدرس : '
+                       [value]='currentInstance.address' />
+			<presenter name='postalCode'
+                       title='کد پستی : '
+                       [value]='currentInstance.postalCode' />
+			<presenter name='googleMap'
+                       title='نقشه : '
+                       [value]='currentInstance.googleMap' />
+			<presenter name='phoneNumber'
+                       title='شماره تماس : '
+                       [value]='currentInstance.phoneNumber' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(businessBranchDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

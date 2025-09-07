@@ -1,0 +1,58 @@
+
+<!-- Edit Form of [Core].[BusinessKeyword] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("کلمات کلیدی بیزینس")'
+           (onClosed)='closed(false)'>
+    <form #businessKeywordEditUI='ngForm'
+          (ngSubmit)='Save(businessKeywordEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- بیزینس -->
+            <div class='mb-3'>
+                <lookup #business
+                        required
+                        name='business'
+                        label='بیزینس : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='businessLinker.list$ | async'
+                        [locked]='businessLinker.locked'
+                        [filterable]='businessLinker.filterable'
+                        [(ngModel)]='currentInstance.business'
+                        [(selectedItem)]='currentInstance.business'
+                        (onSeek)='businessLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Keyword -->
+            <div class='form-floating mb-3'>
+                <input #keyword
+                   required
+                   id='keyword'
+                   name='keyword'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.keyword' />
+                <label for='keyword'>کلمه کلیدی</label>
+            </div> 
+				<!-- IsActive -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsActive'
+                       name='IsActive'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isActive' />
+                <label class='form-check-label' for='IsActive'>
+                    وضعیت
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!businessKeywordEditUI.valid'
+                  (onSave)='Save(businessKeywordEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

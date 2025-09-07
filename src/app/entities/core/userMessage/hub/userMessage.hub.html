@@ -1,0 +1,108 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='پیام'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(userMessageEditUI)'
+                              (editButtonClick)='editRecord(userMessageEditUI)'
+                              (deleteButtonClick)='deleteRecord(userMessageDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>پروفایل کاربر</th>
+						<th>عنوان</th>
+						<th>پیام</th>
+						<th>نوع پیام</th>
+				<!-- SendDate -->
+						<th>تاریخ ارسال</th>
+				<!-- ViewDate -->
+						<th>تاریخ مشاهده</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th>
+                                <lookup [items]='userProfileLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='userProfileLinker.filterable'
+                                        [(ngModel)]='filterInstance.userProfile'
+                                        [(selectedItem)]='filterInstance.userProfile'
+                                        (onSeek)='userProfileLinker.onSeek($event)'
+                                        (onInit)='userProfileLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.title'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو عنوان' /></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.context'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو پیام' /></th>
+							<th>
+                                <lookup [items]='messageTypeLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='messageTypeLinker.filterable'
+                                        [(ngModel)]='filterInstance.messageType'
+                                        [(selectedItem)]='filterInstance.messageType'
+                                        (onSeek)='messageTypeLinker.onSeek($event)'
+                                        (onInit)='messageTypeLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th><!-- SendDate --></th>
+							<th><!-- ViewDate --></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(userMessage of list$ | async; track userMessage; let i = $index) {
+                        <tr (click)='onSelect(userMessage)'
+                            (dblclick)='onDoubleClick(userMessageEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == userMessage.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ userMessage.userProfile?.descriptor }}</td>
+							<td>{{ userMessage.title }}</td>
+							<td>{{ userMessage.context }}</td>
+							<td>{{ userMessage.messageType?.descriptor }}</td>
+							<td>{{ userMessage.sendDate| date:"fullDate" }}</td>
+							<td>{{ userMessage.viewDate| date:"fullDate" }}</td>
+                            <td>
+                                <row-buttons route='/core/userMessage'
+                                             (onEdit)='editRecord(userMessageEditUI, userMessage)'
+                                             [id]='userMessage.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<core-userMessage-edit #userMessageEditUI
+                 (onClosed)='onEditClosed($event)' />
+<core-userMessage-delete #userMessageDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+

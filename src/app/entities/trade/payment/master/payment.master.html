@@ -1,0 +1,61 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='پرداخت'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='فاکتور'>
+                            {{ currentInstance.invoice?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='نوع پرداخت'>
+                            {{ currentInstance.paymentType?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='زمان تراکنش'>
+                            {{ currentInstance.transactionTime | date:"fullDate" }}
+                        </presenter-textbox>
+						<presenter-textbox title='مبلغ تراکنش'>
+                            {{ currentInstance.amount  }}
+                        </presenter-textbox>
+						<presenter-textbox title='وضعیت پرداخت'>
+                            {{ currentInstance.paymentStatus?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='پرداخت شده'>
+                            {{ currentInstance.isPaid | have:"Paid":"UnPaid" }}
+                        </presenter-textbox>
+						<presenter-textbox title='شماره مرجع'>
+                            {{ currentInstance.referenceNumber  }}
+                        </presenter-textbox>
+						<presenter-textbox title='توضیحات'>
+                            {{ currentInstance.description  }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                
+                <c-tabs [activeItemKey]="'refund'"
+                        class="m-3 detail-tabs">
+                    <c-tabs-list variant="tabs">
+                        
+                        <button cTab
+                                itemKey='refund'
+                                (dblclick)='navigateTo("trade/refund")'>بازپرداخت</button>
+                    </c-tabs-list>
+                    <c-tabs-content>
+                        
+                        <c-tab-panel class='p-3'
+                                     itemKey='refund'>
+                            <trade-payment-refund-detail [payment]='currentInstance' />
+                        </c-tab-panel>
+                    </c-tabs-content>
+                </c-tabs>
+            </div>
+        </div>
+    </div>
+</div>
+

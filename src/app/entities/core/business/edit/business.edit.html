@@ -1,0 +1,177 @@
+
+<!-- Edit Form of [Core].[Business] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("بیزینس")'
+           (onClosed)='closed(false)'>
+    <form #businessEditUI='ngForm'
+          (ngSubmit)='Save(businessEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- Title -->
+            <div class='form-floating mb-3'>
+                <input #title
+                   required
+                   id='title'
+                   name='title'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.title' />
+                <label for='title'>عنوان</label>
+            </div> 
+				<!-- پروفایل صاحب بیزینس -->
+            <div class='mb-3'>
+                <lookup #businessOwnerProfile
+                        required
+                        name='businessOwnerProfile'
+                        label='پروفایل صاحب بیزینس : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='businessOwnerProfileLinker.list$ | async'
+                        [locked]='businessOwnerProfileLinker.locked'
+                        [filterable]='businessOwnerProfileLinker.filterable'
+                        [(ngModel)]='currentInstance.businessOwnerProfile'
+                        [(selectedItem)]='currentInstance.businessOwnerProfile'
+                        (onSeek)='businessOwnerProfileLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- صنعت -->
+            <div class='mb-3'>
+                <lookup #industry
+                        required
+                        name='industry'
+                        label='صنعت : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='industryLinker.list$ | async'
+                        [locked]='industryLinker.locked'
+                        [filterable]='industryLinker.filterable'
+                        [(ngModel)]='currentInstance.industry'
+                        [(selectedItem)]='currentInstance.industry'
+                        (onSeek)='industryLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- شهر -->
+            <div class='mb-3'>
+                <lookup #city
+                        required
+                        name='city'
+                        label='شهر : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='cityLinker.list$ | async'
+                        [locked]='cityLinker.locked'
+                        [filterable]='cityLinker.filterable'
+                        [(ngModel)]='currentInstance.city'
+                        [(selectedItem)]='currentInstance.city'
+                        (onSeek)='cityLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Address -->
+            <div class='form-floating mb-3'>
+                <input #address
+                   required
+                   id='address'
+                   name='address'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.address' />
+                <label for='address'>آدرس</label>
+            </div> 
+				<!-- GoogleMap -->
+            <div class='form-floating mb-3'>
+                <input #googleMap
+                   required
+                   id='googleMap'
+                   name='googleMap'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.googleMap' />
+                <label for='googleMap'>نقشه</label>
+            </div> 
+				<!-- PostalCode -->
+            <div class='form-floating mb-3'>
+                <input #postalCode
+                   required
+                   id='postalCode'
+                   name='postalCode'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.postalCode' />
+                <label for='postalCode'>کد پستی</label>
+            </div> 
+				<!-- WebSite -->
+            <div class='form-floating mb-3'>
+                <input #webSite
+                   required
+                   id='webSite'
+                   name='webSite'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.webSite' />
+                <label for='webSite'>آدرس وب سایت</label>
+            </div> 
+				<!-- PhoneNumber -->
+            <div class='form-floating mb-3'>
+                <input #phoneNumber
+                   required
+                   id='phoneNumber'
+                   name='phoneNumber'
+                   class='form-control'
+                   type='tel'
+                   [(ngModel)]='currentInstance.phoneNumber' />
+                <label for='phoneNumber'>شماره تماس</label>
+            </div> 
+				<!-- RateCount -->
+            <div class='form-floating mb-3'>
+                <input #rateCount
+                   required
+                   id='rateCount'
+                   name='rateCount'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.rateCount' />
+                <label for='rateCount'>تعداد امتیاز</label>
+            </div> 
+				<!-- RateValue -->
+            <div class='form-floating mb-3'>
+                <input #rateValue
+                   required
+                   id='rateValue'
+                   name='rateValue'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.rateValue' />
+                <label for='rateValue'>امتیاز</label>
+            </div> 
+				<!-- KeyWordCount -->
+            <div class='form-floating mb-3'>
+                <input #keyWordCount
+                   required
+                   id='keyWordCount'
+                   name='keyWordCount'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.keyWordCount' />
+                <label for='keyWordCount'>تعداد کلمات کلیدی</label>
+            </div> 
+				<!-- BranchCount -->
+            <div class='form-floating mb-3'>
+                <input #branchCount
+                   required
+                   id='branchCount'
+                   name='branchCount'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.branchCount' />
+                <label for='branchCount'>تعداد شعب</label>
+            </div> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!businessEditUI.valid'
+                  (onSave)='Save(businessEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

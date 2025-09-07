@@ -1,0 +1,84 @@
+
+<!-- Edit Form of [Core].[BusinessReview] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("بازخورد بیزینس")'
+           (onClosed)='closed(false)'>
+    <form #businessReviewEditUI='ngForm'
+          (ngSubmit)='Save(businessReviewEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- پروفایل کاربر -->
+            <div class='mb-3'>
+                <lookup #userProfile
+                        required
+                        name='userProfile'
+                        label='پروفایل کاربر : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='userProfileLinker.list$ | async'
+                        [locked]='userProfileLinker.locked'
+                        [filterable]='userProfileLinker.filterable'
+                        [(ngModel)]='currentInstance.userProfile'
+                        [(selectedItem)]='currentInstance.userProfile'
+                        (onSeek)='userProfileLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- بیزینس -->
+            <div class='mb-3'>
+                <lookup #business
+                        required
+                        name='business'
+                        label='بیزینس : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='businessLinker.list$ | async'
+                        [locked]='businessLinker.locked'
+                        [filterable]='businessLinker.filterable'
+                        [(ngModel)]='currentInstance.business'
+                        [(selectedItem)]='currentInstance.business'
+                        (onSeek)='businessLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- DateTime -->
+            <!-- <div class='form-floating mb-3'>
+                <input #dateTime
+                   required
+                   id='dateTime'
+                   name='dateTime'
+                   class='form-control'
+                   type='datetime'
+                   [(ngModel)]='currentInstance.dateTime' />
+                <label for='dateTime'>زمان</label>
+            </div> --> 
+				<!-- Rate -->
+            <div class='form-floating mb-3'>
+                <input #rate
+                   required
+                   id='rate'
+                   name='rate'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.rate' />
+                <label for='rate'>امتیاز</label>
+            </div> 
+				<!-- Comment -->
+            <div class='form-floating mb-3'>
+                <input #comment
+                   required
+                   id='comment'
+                   name='comment'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.comment' />
+                <label for='comment'>توضیحات</label>
+            </div> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!businessReviewEditUI.valid'
+                  (onSave)='Save(businessReviewEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

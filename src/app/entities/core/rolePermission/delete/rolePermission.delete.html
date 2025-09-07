@@ -1,0 +1,41 @@
+
+<!-- Delete Form of [Core].[RolePermission] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("RolePermission")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #rolePermissionDeleteUI='ngForm'
+          (ngSubmit)='onDelete(rolePermissionDeleteUI)'>
+        <div class='container'>
+            <presenter name='role_Id'
+                       title='گروه کاربری : '
+                       [value]='currentInstance.role!.descriptor' />
+			<presenter name='entity_Id'
+                       title='موجودیت : '
+                       [value]='currentInstance.entity!.descriptor' />
+			<presenter name='addPermission'
+                       title='مجوز افزودن : '
+                       [value]='currentInstance.addPermission | isActive' />
+			<presenter name='editPermission'
+                       title='مجوز ویرایش : '
+                       [value]='currentInstance.editPermission | isActive' />
+			<presenter name='deletePermission'
+                       title='مجوز حذف : '
+                       [value]='currentInstance.deletePermission | isActive' />
+			<presenter name='viewPermission'
+                       title='مجوز مشاهده : '
+                       [value]='currentInstance.viewPermission | isActive' />
+			<presenter name='isActive'
+                       title='وضعیت : '
+                       [value]='currentInstance.isActive | isActive' />
+			<presenter name='description'
+                       title='توضیحات : '
+                       [value]='currentInstance.description' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(rolePermissionDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

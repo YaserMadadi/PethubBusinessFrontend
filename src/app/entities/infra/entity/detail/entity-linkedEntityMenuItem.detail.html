@@ -1,0 +1,83 @@
+
+<div class="card text-center">
+    <div class="card-body">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+					<th>Entity</th>
+					<th>Title</th>
+					<th>Url</th>
+					<th>Is Active</th>
+					<th></th>
+                </tr>
+                <tr> 
+                    <th></th>
+					<th></th>
+					
+					<th>
+                        <input type='text'
+                                class='form-control'
+                                [(ngModel)]='filterInstance.title'
+                                (input)='onSeek()'
+                                placeholder='جستجو Title' />
+                    </th>
+					
+					<th>
+                        <input type='text'
+                                class='form-control'
+                                [(ngModel)]='filterInstance.url'
+                                (input)='onSeek()'
+                                placeholder='جستجو Url' />
+                    </th>
+					
+					<th>
+                        <input type='checkbox'
+                               [(ngModel)]='filterInstance.isActive'
+                               (change)='onSeek()'
+                               placeholder='جستجو Is Active' />
+                    </th>
+					
+					<th class='action'></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(linkedEntityMenuItem of list$ | async; track linkedEntityMenuItem; let i = $index) {
+                <tr (click)='onRowClick(linkedEntityMenuItem)'
+                    (dblclick)='onRowDblClick(linkedEntityMenuItemEditUI, $event)'
+                    [class.table-primary]='currentInstance.id == linkedEntityMenuItem?.id'
+                    (mouseenter)='setIndex(i)'
+                    (mouseleave)='setIndex(-1)'>
+                    <td>{{ i + 1 }}</td>
+					<td>{{ linkedEntityMenuItem.entity!.descriptor }}</td>
+					<td>{{ linkedEntityMenuItem.title }}</td>
+					<td>{{ linkedEntityMenuItem.url }}</td>
+					<td>{{ linkedEntityMenuItem.isActive| isActive }}</td>
+					<td class='action'>
+                        <row-buttons [id]='linkedEntityMenuItem.id'
+                                     route='/infra/linkedEntityMenuItem'
+                                     *ngIf='checkIndex(i)'
+                                     (onEdit)='onEditButtonClick(linkedEntityMenuItemEditUI, linkedEntityMenuItem)' />
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class='card-footer text-body-secondary'>
+        <detail-buttons class='text-end'
+                        [currentInstance_Id]='currentInstance.id'
+                        (addButtonClick)='onAddButtonClick(linkedEntityMenuItemEditUI)'
+                        (editButtonClick)='onEditButtonClick(linkedEntityMenuItemEditUI)'
+                        (deleteButtonClick)='onDeleteButtonClick(linkedEntityMenuItemDeleteUI)'
+                        (refreshButtonClick)='onReload()'>
+        </detail-buttons>
+    </div>
+</div>
+
+<infra-linkedEntityMenuItem-edit #linkedEntityMenuItemEditUI 
+                                [entityLocked]='true'
+                                (onClosed)='onEditUIClosed($event)'/>
+<infra-linkedEntityMenuItem-delete #linkedEntityMenuItemDeleteUI 
+                                (onClosed)='onDeleteUIClosed($event)'/>
+

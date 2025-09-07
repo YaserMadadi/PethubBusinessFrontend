@@ -1,0 +1,62 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='فاکتور'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='زمان'>
+                            {{ currentInstance.dateTime | date:"fullDate" }}
+                        </presenter-textbox>
+						<presenter-textbox title='پلن آگهی'>
+                            {{ currentInstance.advertisementPlan?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='مبلغ پلن'>
+                            {{ currentInstance.planPrice  }}
+                        </presenter-textbox>
+						<presenter-textbox title='مبلغ تخفیف'>
+                            {{ currentInstance.discountPrice  }}
+                        </presenter-textbox>
+						<presenter-textbox title='مبلغ قابل پرداخت'>
+                            {{ currentInstance.payableAmount  }}
+                        </presenter-textbox>
+						<presenter-textbox title='وضعیت پرداخت'>
+                            {{ currentInstance.isPaid | have:"Paid":"UnPaid" }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                
+                <c-tabs [activeItemKey]="'applyDiscountCredit'"
+                        class="m-3 detail-tabs">
+                    <c-tabs-list variant="tabs">
+                        
+                        <button cTab
+                                itemKey='applyDiscountCredit'
+                                (dblclick)='navigateTo("trade/applyDiscountCredit")'>اعمال کد تخفیف</button>
+                        <button cTab
+                                itemKey='payment'
+                                (dblclick)='navigateTo("trade/payment")'>پرداخت</button>
+                    </c-tabs-list>
+                    <c-tabs-content>
+                        
+                        <c-tab-panel class='p-3'
+                                     itemKey='applyDiscountCredit'>
+                            <trade-invoice-applyDiscountCredit-detail [invoice]='currentInstance' />
+                        </c-tab-panel>
+                        <c-tab-panel class='p-3'
+                                     itemKey='payment'>
+                            <trade-invoice-payment-detail [invoice]='currentInstance' />
+                        </c-tab-panel>
+                    </c-tabs-content>
+                </c-tabs>
+            </div>
+        </div>
+    </div>
+</div>
+

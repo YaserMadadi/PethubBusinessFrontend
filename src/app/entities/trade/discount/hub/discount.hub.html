@@ -1,0 +1,87 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='تخفیفات'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(discountEditUI)'
+                              (editButtonClick)='editRecord(discountEditUI)'
+                              (deleteButtonClick)='deleteRecord(discountDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>عنوان</th>
+						<th>نوع تخفیف</th>
+						<th>مقدار</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.title'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو عنوان' /></th>
+							<th>
+                                <lookup [items]='discountTypeLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='discountTypeLinker.filterable'
+                                        [(ngModel)]='filterInstance.discountType'
+                                        [(selectedItem)]='filterInstance.discountType'
+                                        (onSeek)='discountTypeLinker.onSeek($event)'
+                                        (onInit)='discountTypeLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th><input type='number'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.value'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو مقدار' /></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(discount of list$ | async; track discount; let i = $index) {
+                        <tr (click)='onSelect(discount)'
+                            (dblclick)='onDoubleClick(discountEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == discount.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ discount.title }}</td>
+							<td>{{ discount.discountType?.descriptor }}</td>
+							<td>{{ discount.value }}</td>
+                            <td>
+                                <row-buttons route='/trade/discount'
+                                             (onEdit)='editRecord(discountEditUI, discount)'
+                                             [id]='discount.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<trade-discount-edit #discountEditUI
+                 (onClosed)='onEditClosed($event)' />
+<trade-discount-delete #discountDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+<trade-discountCredit-edit #discountCreditEditUI
+                        [discountLocked]='true' />

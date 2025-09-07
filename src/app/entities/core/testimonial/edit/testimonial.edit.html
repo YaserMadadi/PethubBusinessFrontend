@@ -1,0 +1,95 @@
+
+<!-- Edit Form of [Core].[Testimonial] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("Testimonial")'
+           (onClosed)='closed(false)'>
+    <form #testimonialEditUI='ngForm'
+          (ngSubmit)='Save(testimonialEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- Business -->
+            <div class='mb-3'>
+                <lookup #business
+                        required
+                        name='business'
+                        label='Business : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='businessLinker.list$ | async'
+                        [locked]='businessLinker.locked'
+                        [filterable]='businessLinker.filterable'
+                        [(ngModel)]='currentInstance.business'
+                        [(selectedItem)]='currentInstance.business'
+                        (onSeek)='businessLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Name -->
+            <div class='form-floating mb-3'>
+                <input #name
+                   required
+                   id='name'
+                   name='name'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.name' />
+                <label for='name'>Name</label>
+            </div> 
+				<!-- Position -->
+            <div class='form-floating mb-3'>
+                <input #position
+                   required
+                   id='position'
+                   name='position'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.position' />
+                <label for='position'>Position</label>
+            </div> 
+				<!-- Industry -->
+            <div class='mb-3'>
+                <lookup #industry
+                        required
+                        name='industry'
+                        label='Industry : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='industryLinker.list$ | async'
+                        [locked]='industryLinker.locked'
+                        [filterable]='industryLinker.filterable'
+                        [(ngModel)]='currentInstance.industry'
+                        [(selectedItem)]='currentInstance.industry'
+                        (onSeek)='industryLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Context -->
+            <div class='form-floating mb-3'>
+                <textarea #context
+                       id='context'
+                       name='context'
+                       class='form-control'
+                       rows='3'
+                       [(ngModel)]='currentInstance.context' ></textarea>
+                <label for='context'>Context</label>
+            </div> 
+				<!-- IsConfirmed -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsConfirmed'
+                       name='IsConfirmed'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isConfirmed' />
+                <label class='form-check-label' for='IsConfirmed'>
+                    Is Confirmed
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!testimonialEditUI.valid'
+                  (onSave)='Save(testimonialEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

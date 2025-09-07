@@ -1,0 +1,96 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='Business Image'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(businessImageEditUI)'
+                              (editButtonClick)='editRecord(businessImageEditUI)'
+                              (deleteButtonClick)='deleteRecord(businessImageDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>Business</th>
+						<th>Image Url</th>
+						<th>Size</th>
+						<th>Is Active</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th>
+                                <lookup [items]='businessLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='businessLinker.filterable'
+                                        [(ngModel)]='filterInstance.business'
+                                        [(selectedItem)]='filterInstance.business'
+                                        (onSeek)='businessLinker.onSeek($event)'
+                                        (onInit)='businessLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.imageUrl'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Image Url' /></th>
+							<th><input type='number'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.size'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Size' /></th>
+							<th><input type='checkbox'
+                                       [(ngModel)]='filterInstance.isActive'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Is Active' /></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(businessImage of list$ | async; track businessImage; let i = $index) {
+                        <tr (click)='onSelect(businessImage)'
+                            (dblclick)='onDoubleClick(businessImageEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == businessImage.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ businessImage.business?.descriptor }}</td>
+							<td>{{ businessImage.imageUrl }}</td>
+							<td>{{ businessImage.size | number }}</td>
+							<td width='100px'>
+                                <input type='checkbox' 
+                                       [checked]='businessImage.isActive' 
+                                       disabled />
+                            </td>
+                            <td>
+                                <row-buttons route='/core/businessImage'
+                                             (onEdit)='editRecord(businessImageEditUI, businessImage)'
+                                             [id]='businessImage.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<core-businessImage-edit #businessImageEditUI
+                 (onClosed)='onEditClosed($event)' />
+<core-businessImage-delete #businessImageDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+

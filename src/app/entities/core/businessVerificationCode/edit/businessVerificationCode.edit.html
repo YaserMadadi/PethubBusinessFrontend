@@ -1,0 +1,84 @@
+
+<!-- Edit Form of [Core].[BusinessVerificationCode] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("Business Verification Code")'
+           (onClosed)='closed(false)'>
+    <form #businessVerificationCodeEditUI='ngForm'
+          (ngSubmit)='Save(businessVerificationCodeEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- پروفایل صاحب بیزینس -->
+            <div class='mb-3'>
+                <lookup #businessOwnerProfile
+                        required
+                        name='businessOwnerProfile'
+                        label='پروفایل صاحب بیزینس : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='businessOwnerProfileLinker.list$ | async'
+                        [locked]='businessOwnerProfileLinker.locked'
+                        [filterable]='businessOwnerProfileLinker.filterable'
+                        [(ngModel)]='currentInstance.businessOwnerProfile'
+                        [(selectedItem)]='currentInstance.businessOwnerProfile'
+                        (onSeek)='businessOwnerProfileLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- نوع تایید -->
+            <div class='mb-3'>
+                <lookup #verificationType
+                        required
+                        name='verificationType'
+                        label='نوع تایید : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='verificationTypeLinker.list$ | async'
+                        [locked]='verificationTypeLinker.locked'
+                        [filterable]='verificationTypeLinker.filterable'
+                        [(ngModel)]='currentInstance.verificationType'
+                        [(selectedItem)]='currentInstance.verificationType'
+                        (onSeek)='verificationTypeLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Code -->
+            <div class='form-floating mb-3'>
+                <input #code
+                   required
+                   id='code'
+                   name='code'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.code' />
+                <label for='code'>کد</label>
+            </div> 
+				<!-- GenerateTime -->
+            <!-- <div class='form-floating mb-3'>
+                <input #generateTime
+                   required
+                   id='generateTime'
+                   name='generateTime'
+                   class='form-control'
+                   type='datetime'
+                   [(ngModel)]='currentInstance.generateTime' />
+                <label for='generateTime'>زمان تولید</label>
+            </div> --> 
+				<!-- ExpireTime -->
+            <!-- <div class='form-floating mb-3'>
+                <input #expireTime
+                   required
+                   id='expireTime'
+                   name='expireTime'
+                   class='form-control'
+                   type='datetime'
+                   [(ngModel)]='currentInstance.expireTime' />
+                <label for='expireTime'>زمان انقضا</label>
+            </div> --> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!businessVerificationCodeEditUI.valid'
+                  (onSave)='Save(businessVerificationCodeEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

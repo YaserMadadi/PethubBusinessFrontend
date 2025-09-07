@@ -1,0 +1,23 @@
+
+<!-- Delete Form of [Core].[Status] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("Status")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #statusDeleteUI='ngForm'
+          (ngSubmit)='onDelete(statusDeleteUI)'>
+        <div class='container'>
+            <presenter name='title'
+                       title='عنوان : '
+                       [value]='currentInstance.title' />
+			<presenter name='description'
+                       title='توضیحات : '
+                       [value]='currentInstance.description' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(statusDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

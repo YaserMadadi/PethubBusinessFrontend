@@ -1,0 +1,69 @@
+
+<!-- Edit Form of [Core].[AdvertismentImage] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("Advertisment Image")'
+           (onClosed)='closed(false)'>
+    <form #advertismentImageEditUI='ngForm'
+          (ngSubmit)='Save(advertismentImageEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- Advertisement -->
+            <div class='mb-3'>
+                <lookup #advertisement
+                        required
+                        name='advertisement'
+                        label='Advertisement : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='advertisementLinker.list$ | async'
+                        [locked]='advertisementLinker.locked'
+                        [filterable]='advertisementLinker.filterable'
+                        [(ngModel)]='currentInstance.advertisement'
+                        [(selectedItem)]='currentInstance.advertisement'
+                        (onSeek)='advertisementLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- ImageUrl -->
+            <div class='form-floating mb-3'>
+                <input #imageUrl
+                   required
+                   id='imageUrl'
+                   name='imageUrl'
+                   class='form-control'
+                   type='url'
+                   [(ngModel)]='currentInstance.imageUrl' />
+                <label for='imageUrl'>Image Url</label>
+            </div> 
+				<!-- Size -->
+            <div class='form-floating mb-3'>
+                <input #size
+                   required
+                   id='size'
+                   name='size'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.size' />
+                <label for='size'>Size</label>
+            </div> 
+				<!-- IsActive -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsActive'
+                       name='IsActive'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isActive' />
+                <label class='form-check-label' for='IsActive'>
+                    Is Active
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!advertismentImageEditUI.valid'
+                  (onSave)='Save(advertismentImageEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

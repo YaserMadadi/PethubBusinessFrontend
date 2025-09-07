@@ -1,0 +1,85 @@
+
+<!-- Edit Form of [Trade].[DiscountCredit] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("تخفیفات اختصاص یافته")'
+           (onClosed)='closed(false)'>
+    <form #discountCreditEditUI='ngForm'
+          (ngSubmit)='Save(discountCreditEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- پروفایل صاحب بیزینس -->
+            <div class='mb-3'>
+                <lookup #businessOwnerProfile
+                        required
+                        name='businessOwnerProfile'
+                        label='پروفایل صاحب بیزینس : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='businessOwnerProfileLinker.list$ | async'
+                        [locked]='businessOwnerProfileLinker.locked'
+                        [filterable]='businessOwnerProfileLinker.filterable'
+                        [(ngModel)]='currentInstance.businessOwnerProfile'
+                        [(selectedItem)]='currentInstance.businessOwnerProfile'
+                        (onSeek)='businessOwnerProfileLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- تخفیفات -->
+            <div class='mb-3'>
+                <lookup #discount
+                        required
+                        name='discount'
+                        label='تخفیفات : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='discountLinker.list$ | async'
+                        [locked]='discountLinker.locked'
+                        [filterable]='discountLinker.filterable'
+                        [(ngModel)]='currentInstance.discount'
+                        [(selectedItem)]='currentInstance.discount'
+                        (onSeek)='discountLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Value -->
+            <div class='form-floating mb-3'>
+                <input #value
+                   required
+                   id='value'
+                   name='value'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.value' />
+                <label for='value'>مقدار</label>
+            </div> 
+				<!-- Description -->
+            <div class='form-floating mb-3'>
+                <input #description
+                   required
+                   id='description'
+                   name='description'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.description' />
+                <label for='description'>توضیحات</label>
+            </div> 
+				<!-- IsCheckedOut -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsCheckedOut'
+                       name='IsCheckedOut'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isCheckedOut' />
+                <label class='form-check-label' for='IsCheckedOut'>
+                    مصرف شده
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!discountCreditEditUI.valid'
+                  (onSave)='Save(discountCreditEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

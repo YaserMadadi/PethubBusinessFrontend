@@ -1,0 +1,118 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='Testimonial'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(testimonialEditUI)'
+                              (editButtonClick)='editRecord(testimonialEditUI)'
+                              (deleteButtonClick)='deleteRecord(testimonialDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>Business</th>
+						<th>Name</th>
+						<th>Position</th>
+						<th>Industry</th>
+						<th>Context</th>
+						<th>Is Confirmed</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th>
+                                <lookup [items]='businessLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='businessLinker.filterable'
+                                        [(ngModel)]='filterInstance.business'
+                                        [(selectedItem)]='filterInstance.business'
+                                        (onSeek)='businessLinker.onSeek($event)'
+                                        (onInit)='businessLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.name'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Name' /></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.position'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Position' /></th>
+							<th>
+                                <lookup [items]='industryLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='industryLinker.filterable'
+                                        [(ngModel)]='filterInstance.industry'
+                                        [(selectedItem)]='filterInstance.industry'
+                                        (onSeek)='industryLinker.onSeek($event)'
+                                        (onInit)='industryLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.context'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Context' /></th>
+							<th><input type='checkbox'
+                                       [(ngModel)]='filterInstance.isConfirmed'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Is Confirmed' /></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(testimonial of list$ | async; track testimonial; let i = $index) {
+                        <tr (click)='onSelect(testimonial)'
+                            (dblclick)='onDoubleClick(testimonialEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == testimonial.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ testimonial.business?.descriptor }}</td>
+							<td>{{ testimonial.name }}</td>
+							<td>{{ testimonial.position }}</td>
+							<td>{{ testimonial.industry?.descriptor }}</td>
+							<td>{{ testimonial.context }}</td>
+							<td width='100px'>
+                                <input type='checkbox' 
+                                       [checked]='testimonial.isConfirmed' 
+                                       disabled />
+                            </td>
+                            <td>
+                                <row-buttons route='/core/testimonial'
+                                             (onEdit)='editRecord(testimonialEditUI, testimonial)'
+                                             [id]='testimonial.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<core-testimonial-edit #testimonialEditUI
+                 (onClosed)='onEditClosed($event)' />
+<core-testimonial-delete #testimonialDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+

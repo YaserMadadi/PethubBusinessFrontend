@@ -1,0 +1,39 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='بازپرداخت'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='پرداخت'>
+                            {{ currentInstance.payment?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='زمان تراکنش بازپرداخت'>
+                            {{ currentInstance.transactionTime | date:"fullDate" }}
+                        </presenter-textbox>
+						<presenter-textbox title='مبلغ بازپرداخت'>
+                            {{ currentInstance.amount  }}
+                        </presenter-textbox>
+						<presenter-textbox title='وضعیت پرداخت'>
+                            {{ currentInstance.paymentStatus?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='شمراه مرجع'>
+                            {{ currentInstance.referenceNumber  }}
+                        </presenter-textbox>
+						<presenter-textbox title='توضیحات'>
+                            {{ currentInstance.description  }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                <!-- // there is no detail tab -->
+            </div>
+        </div>
+    </div>
+</div>
+

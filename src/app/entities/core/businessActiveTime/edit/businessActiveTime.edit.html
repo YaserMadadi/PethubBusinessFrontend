@@ -1,0 +1,85 @@
+
+<!-- Edit Form of [Core].[BusinessActiveTime] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("Business Active Time")'
+           (onClosed)='closed(false)'>
+    <form #businessActiveTimeEditUI='ngForm'
+          (ngSubmit)='Save(businessActiveTimeEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- Business -->
+            <div class='mb-3'>
+                <lookup #business
+                        required
+                        name='business'
+                        label='Business : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='businessLinker.list$ | async'
+                        [locked]='businessLinker.locked'
+                        [filterable]='businessLinker.filterable'
+                        [(ngModel)]='currentInstance.business'
+                        [(selectedItem)]='currentInstance.business'
+                        (onSeek)='businessLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Week Day -->
+            <div class='mb-3'>
+                <lookup #weekDay
+                        required
+                        name='weekDay'
+                        label='Week Day : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='weekDayLinker.list$ | async'
+                        [locked]='weekDayLinker.locked'
+                        [filterable]='weekDayLinker.filterable'
+                        [(ngModel)]='currentInstance.weekDay'
+                        [(selectedItem)]='currentInstance.weekDay'
+                        (onSeek)='weekDayLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- From -->
+            <div class='form-floating mb-3'>
+                <input #from
+                   required
+                   id='from'
+                   name='from'
+                   class='form-control'
+                   type='time'
+                   [(ngModel)]='currentInstance.from' />
+                <label for='from'>From</label>
+            </div> 
+				<!-- To -->
+            <div class='form-floating mb-3'>
+                <input #to
+                   required
+                   id='to'
+                   name='to'
+                   class='form-control'
+                   type='time'
+                   [(ngModel)]='currentInstance.to' />
+                <label for='to'>To</label>
+            </div> 
+				<!-- IsActive -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsActive'
+                       name='IsActive'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isActive' />
+                <label class='form-check-label' for='IsActive'>
+                    Is Active
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!businessActiveTimeEditUI.valid'
+                  (onSave)='Save(businessActiveTimeEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

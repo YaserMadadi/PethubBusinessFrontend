@@ -1,0 +1,97 @@
+
+<div class="card text-center">
+    <div class="card-body">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+					<th>پروفایل صاحب بیزینس</th>
+					<th>تخفیفات</th>
+					<th>مقدار</th>
+					<th>توضیحات</th>
+					<th>مصرف شده</th>
+					<th></th>
+                </tr>
+                <tr> 
+                    <th></th>
+					<th></th>
+					
+					<th>
+                        <lookup [items]='discountLinker.list$ | async'
+                                textField='descriptor'
+                                valueField='id'
+                                [filterable]='discountLinker.filterable'
+                                [(ngModel)]='filterInstance.discount'
+                                [(selectedItem)]='filterInstance.discount'
+                                (onSeek)='discountLinker.onSeek($event)'
+                                (onInit)='discountLinker.onInit($event)'
+                                (selectedItemChange)='onSeek()' />
+                    </th>
+					
+					<th>
+                        <input type='number'
+                               class='form-control'
+                               [(ngModel)]='filterInstance.value'
+                               (input)='onSeek()'
+                               placeholder='جستجو مقدار' />
+                    </th>
+					
+					<th>
+                        <input type='text'
+                                class='form-control'
+                                [(ngModel)]='filterInstance.description'
+                                (input)='onSeek()'
+                                placeholder='جستجو توضیحات' />
+                    </th>
+					
+					<th>
+                        <input type='checkbox'
+                               [(ngModel)]='filterInstance.isCheckedOut'
+                               (change)='onSeek()'
+                               placeholder='جستجو مصرف شده' />
+                    </th>
+					
+					<th class='action'></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(discountCredit of list$ | async; track discountCredit; let i = $index) {
+                <tr (click)='onRowClick(discountCredit)'
+                    (dblclick)='onRowDblClick(discountCreditEditUI, $event)'
+                    [class.table-primary]='currentInstance.id == discountCredit?.id'
+                    (mouseenter)='setIndex(i)'
+                    (mouseleave)='setIndex(-1)'>
+                    <td>{{ i + 1 }}</td>
+					<td>{{ discountCredit.businessOwnerProfile!.descriptor }}</td>
+					<td>{{ discountCredit.discount!.descriptor }}</td>
+					<td>{{ discountCredit.value }}</td>
+					<td>{{ discountCredit.description }}</td>
+					<td>{{ discountCredit.isCheckedOut| isActive }}</td>
+					<td class='action'>
+                        <row-buttons [id]='discountCredit.id'
+                                     route='/trade/discountCredit'
+                                     *ngIf='checkIndex(i)'
+                                     (onEdit)='onEditButtonClick(discountCreditEditUI, discountCredit)' />
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class='card-footer text-body-secondary'>
+        <detail-buttons class='text-end'
+                        [currentInstance_Id]='currentInstance.id'
+                        (addButtonClick)='onAddButtonClick(discountCreditEditUI)'
+                        (editButtonClick)='onEditButtonClick(discountCreditEditUI)'
+                        (deleteButtonClick)='onDeleteButtonClick(discountCreditDeleteUI)'
+                        (refreshButtonClick)='onReload()'>
+        </detail-buttons>
+    </div>
+</div>
+
+<trade-discountCredit-edit #discountCreditEditUI 
+                                [businessOwnerProfileLocked]='true'
+                                (onClosed)='onEditUIClosed($event)'/>
+<trade-discountCredit-delete #discountCreditDeleteUI 
+                                (onClosed)='onDeleteUIClosed($event)'/>
+

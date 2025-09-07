@@ -1,0 +1,57 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='Hub Menu'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='Parent Entity'>
+                            {{ currentInstance.parentEntity_Id | number }}
+                        </presenter-textbox>
+						<presenter-textbox title='Parent Entity'>
+                            {{ currentInstance.parentEntity  }}
+                        </presenter-textbox>
+						<presenter-textbox title='Parent Column'>
+                            {{ currentInstance.parentColumn  }}
+                        </presenter-textbox>
+						<presenter-textbox title='Referenced Entity'>
+                            {{ currentInstance.referencedEntity_Id | number }}
+                        </presenter-textbox>
+						<presenter-textbox title='Referenced Entity'>
+                            {{ currentInstance.referencedEntity  }}
+                        </presenter-textbox>
+						<presenter-textbox title='Referenced Column'>
+                            {{ currentInstance.referencedColumn  }}
+                        </presenter-textbox>
+						<presenter-textbox title='Add Method'>
+                            {{ currentInstance.addMethod  }}
+                        </presenter-textbox>
+						<presenter-textbox title='Add Title'>
+                            {{ currentInstance.addTitle  }}
+                        </presenter-textbox>
+						<presenter-textbox title='Add Method Is Active'>
+                            {{ currentInstance.addMethodIsActive | isActive }}
+                        </presenter-textbox>
+						<presenter-textbox title='Navigation Url'>
+                            {{ currentInstance.navigationUrl  }}
+                        </presenter-textbox>
+						<presenter-textbox title='Navigation Title'>
+                            {{ currentInstance.navigationTitle  }}
+                        </presenter-textbox>
+						<presenter-textbox title='Navigation Is Active'>
+                            {{ currentInstance.navigationIsActive | isActive }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                <!-- // there is no detail tab -->
+            </div>
+        </div>
+    </div>
+</div>
+

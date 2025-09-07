@@ -1,0 +1,93 @@
+
+<div class="card text-center">
+    <div class="card-body">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+					<th>عنوان</th>
+					<th>منو</th>
+					<th>مسیر</th>
+					<th>آیکون</th>
+					<th>وضعیت</th>
+					<th></th>
+                </tr>
+                <tr> 
+                    <th></th>
+					
+					<th>
+                        <input type='text'
+                                class='form-control'
+                                [(ngModel)]='filterInstance.name'
+                                (input)='onSeek()'
+                                placeholder='جستجو عنوان' />
+                    </th>
+					<th></th>
+					
+					<th>
+                        <input type='text'
+                                class='form-control'
+                                [(ngModel)]='filterInstance.url'
+                                (input)='onSeek()'
+                                placeholder='جستجو مسیر' />
+                    </th>
+					
+					<th>
+                        <input type='text'
+                                class='form-control'
+                                [(ngModel)]='filterInstance.icon'
+                                (input)='onSeek()'
+                                placeholder='جستجو آیکون' />
+                    </th>
+					
+					<th>
+                        <input type='checkbox'
+                               [(ngModel)]='filterInstance.isActive'
+                               (change)='onSeek()'
+                               placeholder='جستجو وضعیت' />
+                    </th>
+					
+					<th class='action'></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(menuItem of list$ | async; track menuItem; let i = $index) {
+                <tr (click)='onRowClick(menuItem)'
+                    (dblclick)='onRowDblClick(menuItemEditUI, $event)'
+                    [class.table-primary]='currentInstance.id == menuItem?.id'
+                    (mouseenter)='setIndex(i)'
+                    (mouseleave)='setIndex(-1)'>
+                    <td>{{ i + 1 }}</td>
+					<td>{{ menuItem.name }}</td>
+					<td>{{ menuItem.menu!.descriptor }}</td>
+					<td>{{ menuItem.url }}</td>
+					<td>{{ menuItem.icon }}</td>
+					<td>{{ menuItem.isActive| isActive }}</td>
+					<td class='action'>
+                        <row-buttons [id]='menuItem.id'
+                                     route='/app/menuItem'
+                                     *ngIf='checkIndex(i)'
+                                     (onEdit)='onEditButtonClick(menuItemEditUI, menuItem)' />
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class='card-footer text-body-secondary'>
+        <detail-buttons class='text-end'
+                        [currentInstance_Id]='currentInstance.id'
+                        (addButtonClick)='onAddButtonClick(menuItemEditUI)'
+                        (editButtonClick)='onEditButtonClick(menuItemEditUI)'
+                        (deleteButtonClick)='onDeleteButtonClick(menuItemDeleteUI)'
+                        (refreshButtonClick)='onReload()'>
+        </detail-buttons>
+    </div>
+</div>
+
+<app-menuItem-edit #menuItemEditUI 
+                                [menuLocked]='true'
+                                (onClosed)='onEditUIClosed($event)'/>
+<app-menuItem-delete #menuItemDeleteUI 
+                                (onClosed)='onDeleteUIClosed($event)'/>
+

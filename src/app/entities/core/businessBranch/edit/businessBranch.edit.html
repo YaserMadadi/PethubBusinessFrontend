@@ -1,0 +1,95 @@
+
+<!-- Edit Form of [Core].[BusinessBranch] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("شعب بیزینس")'
+           (onClosed)='closed(false)'>
+    <form #businessBranchEditUI='ngForm'
+          (ngSubmit)='Save(businessBranchEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- بیزینس -->
+            <div class='mb-3'>
+                <lookup #business
+                        required
+                        name='business'
+                        label='بیزینس : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='businessLinker.list$ | async'
+                        [locked]='businessLinker.locked'
+                        [filterable]='businessLinker.filterable'
+                        [(ngModel)]='currentInstance.business'
+                        [(selectedItem)]='currentInstance.business'
+                        (onSeek)='businessLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- شهر -->
+            <div class='mb-3'>
+                <lookup #city
+                        required
+                        name='city'
+                        label='شهر : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='cityLinker.list$ | async'
+                        [locked]='cityLinker.locked'
+                        [filterable]='cityLinker.filterable'
+                        [(ngModel)]='currentInstance.city'
+                        [(selectedItem)]='currentInstance.city'
+                        (onSeek)='cityLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Address -->
+            <div class='form-floating mb-3'>
+                <input #address
+                   required
+                   id='address'
+                   name='address'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.address' />
+                <label for='address'>آدرس</label>
+            </div> 
+				<!-- PostalCode -->
+            <div class='form-floating mb-3'>
+                <input #postalCode
+                   required
+                   id='postalCode'
+                   name='postalCode'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.postalCode' />
+                <label for='postalCode'>کد پستی</label>
+            </div> 
+				<!-- GoogleMap -->
+            <div class='form-floating mb-3'>
+                <input #googleMap
+                   required
+                   id='googleMap'
+                   name='googleMap'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.googleMap' />
+                <label for='googleMap'>نقشه</label>
+            </div> 
+				<!-- PhoneNumber -->
+            <div class='form-floating mb-3'>
+                <input #phoneNumber
+                   required
+                   id='phoneNumber'
+                   name='phoneNumber'
+                   class='form-control'
+                   type='tel'
+                   [(ngModel)]='currentInstance.phoneNumber' />
+                <label for='phoneNumber'>شماره تماس</label>
+            </div> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!businessBranchEditUI.valid'
+                  (onSave)='Save(businessBranchEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

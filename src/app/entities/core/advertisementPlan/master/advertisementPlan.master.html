@@ -1,0 +1,58 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='پلن آگهی'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='آگهی'>
+                            {{ currentInstance.advertisement?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='تعرفه درج آگهی'>
+                            {{ currentInstance.plan?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='زمان شروع'>
+                            {{ currentInstance.startTime | date:"fullDate" }}
+                        </presenter-textbox>
+						<presenter-textbox title='زمان خاتمه'>
+                            {{ currentInstance.expireTime | date:"fullDate" }}
+                        </presenter-textbox>
+						<presenter-textbox title='طرح تشویقی'>
+                            {{ currentInstance.promotion?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='زمان خانمه بعد از طرح تشویقی'>
+                            {{ currentInstance.promotedExpireTime | date:"fullDate" }}
+                        </presenter-textbox>
+						<presenter-textbox title='وضعیت های پرداخت'>
+                            {{ currentInstance.status?.descriptor }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                
+                <c-tabs [activeItemKey]="'invoice'"
+                        class="m-3 detail-tabs">
+                    <c-tabs-list variant="tabs">
+                        
+                        <button cTab
+                                itemKey='invoice'
+                                (dblclick)='navigateTo("trade/invoice")'>فاکتور</button>
+                    </c-tabs-list>
+                    <c-tabs-content>
+                        
+                        <c-tab-panel class='p-3'
+                                     itemKey='invoice'>
+                            <core-advertisementPlan-invoice-detail [advertisementPlan]='currentInstance' />
+                        </c-tab-panel>
+                    </c-tabs-content>
+                </c-tabs>
+            </div>
+        </div>
+    </div>
+</div>
+

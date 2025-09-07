@@ -1,0 +1,35 @@
+
+<!-- Delete Form of [Core].[UserProfile] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("UserProfile")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #userProfileDeleteUI='ngForm'
+          (ngSubmit)='onDelete(userProfileDeleteUI)'>
+        <div class='container'>
+            <presenter name='gender_Id'
+                       title='جنسیت : '
+                       [value]='currentInstance.gender!.descriptor' />
+			<presenter name='firstName'
+                       title='نام : '
+                       [value]='currentInstance.firstName' />
+			<presenter name='lastName'
+                       title='نام خانوادگی : '
+                       [value]='currentInstance.lastName' />
+			<presenter name='countryCode'
+                       title='کد کشور : '
+                       [value]='currentInstance.countryCode' />
+			<presenter name='phoneNumber'
+                       title='شماره تماس : '
+                       [value]='currentInstance.phoneNumber' />
+			<presenter name='phoneNumberIsVerified'
+                       title='تایید شماره تماس : '
+                       [value]='currentInstance.phoneNumberIsVerified | isActive' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(userProfileDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

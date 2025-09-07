@@ -1,0 +1,74 @@
+
+<!-- Edit Form of [Core].[BusinessContact] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("کانال ارتباطی بیزینس")'
+           (onClosed)='closed(false)'>
+    <form #businessContactEditUI='ngForm'
+          (ngSubmit)='Save(businessContactEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- بیزینس -->
+            <div class='mb-3'>
+                <lookup #business
+                        required
+                        name='business'
+                        label='بیزینس : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='businessLinker.list$ | async'
+                        [locked]='businessLinker.locked'
+                        [filterable]='businessLinker.filterable'
+                        [(ngModel)]='currentInstance.business'
+                        [(selectedItem)]='currentInstance.business'
+                        (onSeek)='businessLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- نوع کانال ارتباطی -->
+            <div class='mb-3'>
+                <lookup #contactType
+                        required
+                        name='contactType'
+                        label='نوع کانال ارتباطی : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='contactTypeLinker.list$ | async'
+                        [locked]='contactTypeLinker.locked'
+                        [filterable]='contactTypeLinker.filterable'
+                        [(ngModel)]='currentInstance.contactType'
+                        [(selectedItem)]='currentInstance.contactType'
+                        (onSeek)='contactTypeLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Value -->
+            <div class='form-floating mb-3'>
+                <input #value
+                   required
+                   id='value'
+                   name='value'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.value' />
+                <label for='value'>مقدار</label>
+            </div> 
+				<!-- IsVisible -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsVisible'
+                       name='IsVisible'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isVisible' />
+                <label class='form-check-label' for='IsVisible'>
+                    وضعیت
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!businessContactEditUI.valid'
+                  (onSave)='Save(businessContactEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

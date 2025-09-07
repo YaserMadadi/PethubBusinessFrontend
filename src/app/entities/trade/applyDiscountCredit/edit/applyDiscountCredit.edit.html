@@ -1,0 +1,74 @@
+
+<!-- Edit Form of [Trade].[ApplyDiscountCredit] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("اعمال کد تخفیف")'
+           (onClosed)='closed(false)'>
+    <form #applyDiscountCreditEditUI='ngForm'
+          (ngSubmit)='Save(applyDiscountCreditEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- تخفیفات اختصاص یافته -->
+            <div class='mb-3'>
+                <lookup #discountCredit
+                        required
+                        name='discountCredit'
+                        label='تخفیفات اختصاص یافته : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='discountCreditLinker.list$ | async'
+                        [locked]='discountCreditLinker.locked'
+                        [filterable]='discountCreditLinker.filterable'
+                        [(ngModel)]='currentInstance.discountCredit'
+                        [(selectedItem)]='currentInstance.discountCredit'
+                        (onSeek)='discountCreditLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- فاکتور -->
+            <div class='mb-3'>
+                <lookup #invoice
+                        required
+                        name='invoice'
+                        label='فاکتور : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='invoiceLinker.list$ | async'
+                        [locked]='invoiceLinker.locked'
+                        [filterable]='invoiceLinker.filterable'
+                        [(ngModel)]='currentInstance.invoice'
+                        [(selectedItem)]='currentInstance.invoice'
+                        (onSeek)='invoiceLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- ApplyTime -->
+            <!-- <div class='form-floating mb-3'>
+                <input #applyTime
+                   required
+                   id='applyTime'
+                   name='applyTime'
+                   class='form-control'
+                   type='datetime'
+                   [(ngModel)]='currentInstance.applyTime' />
+                <label for='applyTime'>زمان اعمال</label>
+            </div> --> 
+				<!-- IsApplied -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsApplied'
+                       name='IsApplied'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isApplied' />
+                <label class='form-check-label' for='IsApplied'>
+                    وضعیت
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!applyDiscountCreditEditUI.valid'
+                  (onSave)='Save(applyDiscountCreditEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

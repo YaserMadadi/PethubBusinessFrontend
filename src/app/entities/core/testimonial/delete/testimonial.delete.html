@@ -1,0 +1,35 @@
+
+<!-- Delete Form of [Core].[Testimonial] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("Testimonial")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #testimonialDeleteUI='ngForm'
+          (ngSubmit)='onDelete(testimonialDeleteUI)'>
+        <div class='container'>
+            <presenter name='business_Id'
+                       title='Business : '
+                       [value]='currentInstance.business!.descriptor' />
+			<presenter name='name'
+                       title='Name : '
+                       [value]='currentInstance.name' />
+			<presenter name='position'
+                       title='Position : '
+                       [value]='currentInstance.position' />
+			<presenter name='industry_Id'
+                       title='Industry : '
+                       [value]='currentInstance.industry!.descriptor' />
+			<presenter name='context'
+                       title='Context : '
+                       [value]='currentInstance.context' />
+			<presenter name='isConfirmed'
+                       title='Is Confirmed : '
+                       [value]='currentInstance.isConfirmed | isActive' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(testimonialDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

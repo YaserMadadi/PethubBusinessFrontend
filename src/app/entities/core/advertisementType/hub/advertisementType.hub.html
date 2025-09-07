@@ -1,0 +1,79 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='نوع آگهی'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(advertisementTypeEditUI)'
+                              (editButtonClick)='editRecord(advertisementTypeEditUI)'
+                              (deleteButtonClick)='deleteRecord(advertisementTypeDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>عنوان</th>
+						<th>وضعیت</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.title'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو عنوان' /></th>
+							<th><input type='checkbox'
+                                       [(ngModel)]='filterInstance.isActive'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو وضعیت' /></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(advertisementType of list$ | async; track advertisementType; let i = $index) {
+                        <tr (click)='onSelect(advertisementType)'
+                            (dblclick)='onDoubleClick(advertisementTypeEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == advertisementType.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ advertisementType.title }}</td>
+							<td width='100px'>
+                                <input type='checkbox' 
+                                       [checked]='advertisementType.isActive' 
+                                       disabled />
+                            </td>
+                            <td>
+                                <row-buttons route='/core/advertisementType'
+                                             (onEdit)='editRecord(advertisementTypeEditUI, advertisementType)'
+                                             [id]='advertisementType.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<core-advertisementType-edit #advertisementTypeEditUI
+                 (onClosed)='onEditClosed($event)' />
+<core-advertisementType-delete #advertisementTypeDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+<core-plan-edit #planEditUI
+                        [advertisementTypeLocked]='true' />
+		<core-promotion-edit #promotionEditUI
+                        [advertisementTypeLocked]='true' />

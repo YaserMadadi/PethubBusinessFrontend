@@ -1,0 +1,53 @@
+
+<!-- Edit Form of [Core].[Category] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("گروه بیزینس")'
+           (onClosed)='closed(false)'>
+    <form #categoryEditUI='ngForm'
+          (ngSubmit)='Save(categoryEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- Title -->
+            <div class='form-floating mb-3'>
+                <input #title
+                   required
+                   id='title'
+                   name='title'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.title' />
+                <label for='title'>عنوان</label>
+            </div> 
+				<!-- Description -->
+            <div class='form-floating mb-3'>
+                <input #description
+                   required
+                   id='description'
+                   name='description'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.description' />
+                <label for='description'>توضیحات</label>
+            </div> 
+				<!-- IsActive -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsActive'
+                       name='IsActive'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isActive' />
+                <label class='form-check-label' for='IsActive'>
+                    وضعیت
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!categoryEditUI.valid'
+                  (onSave)='Save(categoryEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

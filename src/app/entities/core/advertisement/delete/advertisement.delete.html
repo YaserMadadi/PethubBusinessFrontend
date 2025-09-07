@@ -1,0 +1,35 @@
+
+<!-- Delete Form of [Core].[Advertisement] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("Advertisement")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #advertisementDeleteUI='ngForm'
+          (ngSubmit)='onDelete(advertisementDeleteUI)'>
+        <div class='container'>
+            <presenter name='business_Id'
+                       title='بیزینس : '
+                       [value]='currentInstance.business!.descriptor' />
+			<presenter name='title'
+                       title='عنوان : '
+                       [value]='currentInstance.title' />
+			<presenter name='tagLine'
+                       title='کلمات کلیدی : '
+                       [value]='currentInstance.tagLine' />
+			<presenter name='description'
+                       title='توضیحات : '
+                       [value]='currentInstance.description' />
+			<presenter name='isFinal'
+                       title='وضعیت تایید نهایی : '
+                       [value]='currentInstance.isFinal | isActive' />
+			<presenter name='isPaid'
+                       title='وضعیت پرداخت : '
+                       [value]='currentInstance.isPaid | have:"Paid":"UnPaid"' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(advertisementDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

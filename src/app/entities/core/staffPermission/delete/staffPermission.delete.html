@@ -1,0 +1,41 @@
+
+<!-- Delete Form of [Core].[StaffPermission] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("StaffPermission")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #staffPermissionDeleteUI='ngForm'
+          (ngSubmit)='onDelete(staffPermissionDeleteUI)'>
+        <div class='container'>
+            <presenter name='staff_Id'
+                       title='پرسنل : '
+                       [value]='currentInstance.staff!.descriptor' />
+			<presenter name='entity_Id'
+                       title='موجودیت : '
+                       [value]='currentInstance.entity!.descriptor' />
+			<presenter name='addPermission'
+                       title='مجوز افزودن : '
+                       [value]='currentInstance.addPermission | isActive' />
+			<presenter name='editPermission'
+                       title='مجوز ویرایش : '
+                       [value]='currentInstance.editPermission | isActive' />
+			<presenter name='deletePermission'
+                       title='مجوز حذف : '
+                       [value]='currentInstance.deletePermission | isActive' />
+			<presenter name='viewPermission'
+                       title='مجوز مشاهده : '
+                       [value]='currentInstance.viewPermission | isActive' />
+			<presenter name='isActive'
+                       title='وضعیت : '
+                       [value]='currentInstance.isActive | isActive' />
+			<presenter name='description'
+                       title='توضیحات : '
+                       [value]='currentInstance.description' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(staffPermissionDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

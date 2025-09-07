@@ -1,0 +1,89 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='کلمات کلیدی بیزینس'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(businessKeywordEditUI)'
+                              (editButtonClick)='editRecord(businessKeywordEditUI)'
+                              (deleteButtonClick)='deleteRecord(businessKeywordDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>بیزینس</th>
+						<th>کلمه کلیدی</th>
+						<th>وضعیت</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th>
+                                <lookup [items]='businessLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='businessLinker.filterable'
+                                        [(ngModel)]='filterInstance.business'
+                                        [(selectedItem)]='filterInstance.business'
+                                        (onSeek)='businessLinker.onSeek($event)'
+                                        (onInit)='businessLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.keyword'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو کلمه کلیدی' /></th>
+							<th><input type='checkbox'
+                                       [(ngModel)]='filterInstance.isActive'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو وضعیت' /></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(businessKeyword of list$ | async; track businessKeyword; let i = $index) {
+                        <tr (click)='onSelect(businessKeyword)'
+                            (dblclick)='onDoubleClick(businessKeywordEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == businessKeyword.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ businessKeyword.business?.descriptor }}</td>
+							<td>{{ businessKeyword.keyword }}</td>
+							<td width='100px'>
+                                <input type='checkbox' 
+                                       [checked]='businessKeyword.isActive' 
+                                       disabled />
+                            </td>
+                            <td>
+                                <row-buttons route='/core/businessKeyword'
+                                             (onEdit)='editRecord(businessKeywordEditUI, businessKeyword)'
+                                             [id]='businessKeyword.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<core-businessKeyword-edit #businessKeywordEditUI
+                 (onClosed)='onEditClosed($event)' />
+<core-businessKeyword-delete #businessKeywordDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+

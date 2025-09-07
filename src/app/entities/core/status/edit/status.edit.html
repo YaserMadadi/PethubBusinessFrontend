@@ -1,0 +1,41 @@
+
+<!-- Edit Form of [Core].[Status] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("وضعیت های پرداخت")'
+           (onClosed)='closed(false)'>
+    <form #statusEditUI='ngForm'
+          (ngSubmit)='Save(statusEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- Title -->
+            <div class='form-floating mb-3'>
+                <input #title
+                   required
+                   id='title'
+                   name='title'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.title' />
+                <label for='title'>عنوان</label>
+            </div> 
+				<!-- Description -->
+            <div class='form-floating mb-3'>
+                <input #description
+                   required
+                   id='description'
+                   name='description'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.description' />
+                <label for='description'>توضیحات</label>
+            </div> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!statusEditUI.valid'
+                  (onSave)='Save(statusEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

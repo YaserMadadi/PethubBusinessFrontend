@@ -1,0 +1,26 @@
+
+<!-- Delete Form of [Core].[City] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("City")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #cityDeleteUI='ngForm'
+          (ngSubmit)='onDelete(cityDeleteUI)'>
+        <div class='container'>
+            <presenter name='province_Id'
+                       title='استان : '
+                       [value]='currentInstance.province!.descriptor' />
+			<presenter name='title'
+                       title='عنوان : '
+                       [value]='currentInstance.title' />
+			<presenter name='isActive'
+                       title='وضعیت : '
+                       [value]='currentInstance.isActive | isActive' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(cityDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

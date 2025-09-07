@@ -1,0 +1,84 @@
+
+<div class="card text-center">
+    <div class="card-body">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+					<th>عنوان</th>
+					<th>توضیحات</th>
+					<th>نوع تخفیف</th>
+					<th>مقدار</th>
+					<th></th>
+                </tr>
+                <tr> 
+                    <th></th>
+					
+					<th>
+                        <input type='text'
+                                class='form-control'
+                                [(ngModel)]='filterInstance.title'
+                                (input)='onSeek()'
+                                placeholder='جستجو عنوان' />
+                    </th>
+					
+					<th>
+                        <input type='text'
+                                class='form-control'
+                                [(ngModel)]='filterInstance.description'
+                                (input)='onSeek()'
+                                placeholder='جستجو توضیحات' />
+                    </th>
+					<th></th>
+					
+					<th>
+                        <input type='number'
+                               class='form-control'
+                               [(ngModel)]='filterInstance.value'
+                               (input)='onSeek()'
+                               placeholder='جستجو مقدار' />
+                    </th>
+					
+					<th class='action'></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(discount of list$ | async; track discount; let i = $index) {
+                <tr (click)='onRowClick(discount)'
+                    (dblclick)='onRowDblClick(discountEditUI, $event)'
+                    [class.table-primary]='currentInstance.id == discount?.id'
+                    (mouseenter)='setIndex(i)'
+                    (mouseleave)='setIndex(-1)'>
+                    <td>{{ i + 1 }}</td>
+					<td>{{ discount.title }}</td>
+					<td>{{ discount.description }}</td>
+					<td>{{ discount.discountType!.descriptor }}</td>
+					<td>{{ discount.value }}</td>
+					<td class='action'>
+                        <row-buttons [id]='discount.id'
+                                     route='/trade/discount'
+                                     *ngIf='checkIndex(i)'
+                                     (onEdit)='onEditButtonClick(discountEditUI, discount)' />
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class='card-footer text-body-secondary'>
+        <detail-buttons class='text-end'
+                        [currentInstance_Id]='currentInstance.id'
+                        (addButtonClick)='onAddButtonClick(discountEditUI)'
+                        (editButtonClick)='onEditButtonClick(discountEditUI)'
+                        (deleteButtonClick)='onDeleteButtonClick(discountDeleteUI)'
+                        (refreshButtonClick)='onReload()'>
+        </detail-buttons>
+    </div>
+</div>
+
+<trade-discount-edit #discountEditUI 
+                                [discountTypeLocked]='true'
+                                (onClosed)='onEditUIClosed($event)'/>
+<trade-discount-delete #discountDeleteUI 
+                                (onClosed)='onDeleteUIClosed($event)'/>
+

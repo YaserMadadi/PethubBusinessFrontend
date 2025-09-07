@@ -1,0 +1,91 @@
+
+<!-- Edit Form of [Trade].[Invoice] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("فاکتور")'
+           (onClosed)='closed(false)'>
+    <form #invoiceEditUI='ngForm'
+          (ngSubmit)='Save(invoiceEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- DateTime -->
+            <!-- <div class='form-floating mb-3'>
+                <input #dateTime
+                   required
+                   id='dateTime'
+                   name='dateTime'
+                   class='form-control'
+                   type='datetime'
+                   [(ngModel)]='currentInstance.dateTime' />
+                <label for='dateTime'>زمان</label>
+            </div> --> 
+				<!-- پلن آگهی -->
+            <div class='mb-3'>
+                <lookup #advertisementPlan
+                        required
+                        name='advertisementPlan'
+                        label='پلن آگهی : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='advertisementPlanLinker.list$ | async'
+                        [locked]='advertisementPlanLinker.locked'
+                        [filterable]='advertisementPlanLinker.filterable'
+                        [(ngModel)]='currentInstance.advertisementPlan'
+                        [(selectedItem)]='currentInstance.advertisementPlan'
+                        (onSeek)='advertisementPlanLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- PlanPrice -->
+            <div class='form-floating mb-3'>
+                <input #planPrice
+                   required
+                   id='planPrice'
+                   name='planPrice'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.planPrice' />
+                <label for='planPrice'>مبلغ پلن</label>
+            </div> 
+				<!-- DiscountPrice -->
+            <div class='form-floating mb-3'>
+                <input #discountPrice
+                   required
+                   id='discountPrice'
+                   name='discountPrice'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.discountPrice' />
+                <label for='discountPrice'>مبلغ تخفیف</label>
+            </div> 
+				<!-- PayableAmount -->
+            <div class='form-floating mb-3'>
+                <input #payableAmount
+                   required
+                   id='payableAmount'
+                   name='payableAmount'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.payableAmount' />
+                <label for='payableAmount'>مبلغ قابل پرداخت</label>
+            </div> 
+				<!-- IsPaid -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsPaid'
+                       name='IsPaid'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isPaid' />
+                <label class='form-check-label' for='IsPaid'>
+                    وضعیت پرداخت
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!invoiceEditUI.valid'
+                  (onSave)='Save(invoiceEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

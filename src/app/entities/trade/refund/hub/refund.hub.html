@@ -1,0 +1,103 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='بازپرداخت'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(refundEditUI)'
+                              (editButtonClick)='editRecord(refundEditUI)'
+                              (deleteButtonClick)='deleteRecord(refundDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>پرداخت</th>
+				<!-- TransactionTime -->
+						<th>زمان تراکنش بازپرداخت</th>
+						<th>مبلغ بازپرداخت</th>
+						<th>وضعیت پرداخت</th>
+						<th>شمراه مرجع</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th>
+                                <lookup [items]='paymentLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='paymentLinker.filterable'
+                                        [(ngModel)]='filterInstance.payment'
+                                        [(selectedItem)]='filterInstance.payment'
+                                        (onSeek)='paymentLinker.onSeek($event)'
+                                        (onInit)='paymentLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th><!-- TransactionTime --></th>
+							<th><input type='number'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.amount'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو مبلغ بازپرداخت' /></th>
+							<th>
+                                <lookup [items]='paymentStatusLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='paymentStatusLinker.filterable'
+                                        [(ngModel)]='filterInstance.paymentStatus'
+                                        [(selectedItem)]='filterInstance.paymentStatus'
+                                        (onSeek)='paymentStatusLinker.onSeek($event)'
+                                        (onInit)='paymentStatusLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.referenceNumber'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو شمراه مرجع' /></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(refund of list$ | async; track refund; let i = $index) {
+                        <tr (click)='onSelect(refund)'
+                            (dblclick)='onDoubleClick(refundEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == refund.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ refund.payment?.descriptor }}</td>
+							<td>{{ refund.transactionTime| date:"fullDate" }}</td>
+							<td>{{ refund.amount }}</td>
+							<td>{{ refund.paymentStatus?.descriptor }}</td>
+							<td>{{ refund.referenceNumber }}</td>
+                            <td>
+                                <row-buttons route='/trade/refund'
+                                             (onEdit)='editRecord(refundEditUI, refund)'
+                                             [id]='refund.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<trade-refund-edit #refundEditUI
+                 (onClosed)='onEditClosed($event)' />
+<trade-refund-delete #refundDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+

@@ -1,0 +1,94 @@
+
+<!-- Edit Form of [Core].[UserMessage] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("پیام")'
+           (onClosed)='closed(false)'>
+    <form #userMessageEditUI='ngForm'
+          (ngSubmit)='Save(userMessageEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- پروفایل کاربر -->
+            <div class='mb-3'>
+                <lookup #userProfile
+                        required
+                        name='userProfile'
+                        label='پروفایل کاربر : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='userProfileLinker.list$ | async'
+                        [locked]='userProfileLinker.locked'
+                        [filterable]='userProfileLinker.filterable'
+                        [(ngModel)]='currentInstance.userProfile'
+                        [(selectedItem)]='currentInstance.userProfile'
+                        (onSeek)='userProfileLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Title -->
+            <div class='form-floating mb-3'>
+                <input #title
+                   required
+                   id='title'
+                   name='title'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.title' />
+                <label for='title'>عنوان</label>
+            </div> 
+				<!-- Context -->
+            <div class='form-floating mb-3'>
+                <textarea #context
+                       id='context'
+                       name='context'
+                       class='form-control'
+                       rows='3'
+                       [(ngModel)]='currentInstance.context' ></textarea>
+                <label for='context'>پیام</label>
+            </div> 
+				<!-- نوع پیام -->
+            <div class='mb-3'>
+                <lookup #messageType
+                        required
+                        name='messageType'
+                        label='نوع پیام : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='messageTypeLinker.list$ | async'
+                        [locked]='messageTypeLinker.locked'
+                        [filterable]='messageTypeLinker.filterable'
+                        [(ngModel)]='currentInstance.messageType'
+                        [(selectedItem)]='currentInstance.messageType'
+                        (onSeek)='messageTypeLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- SendDate -->
+            <!-- <div class='form-floating mb-3'>
+                <input #sendDate
+                   required
+                   id='sendDate'
+                   name='sendDate'
+                   class='form-control'
+                   type='datetime'
+                   [(ngModel)]='currentInstance.sendDate' />
+                <label for='sendDate'>تاریخ ارسال</label>
+            </div> --> 
+				<!-- ViewDate -->
+            <!-- <div class='form-floating mb-3'>
+                <input #viewDate
+                   required
+                   id='viewDate'
+                   name='viewDate'
+                   class='form-control'
+                   type='datetime'
+                   [(ngModel)]='currentInstance.viewDate' />
+                <label for='viewDate'>تاریخ مشاهده</label>
+            </div> --> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!userMessageEditUI.valid'
+                  (onSave)='Save(userMessageEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

@@ -1,0 +1,94 @@
+
+<!-- Edit Form of [Trade].[Refund] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("بازپرداخت")'
+           (onClosed)='closed(false)'>
+    <form #refundEditUI='ngForm'
+          (ngSubmit)='Save(refundEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- پرداخت -->
+            <div class='mb-3'>
+                <lookup #payment
+                        required
+                        name='payment'
+                        label='پرداخت : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='paymentLinker.list$ | async'
+                        [locked]='paymentLinker.locked'
+                        [filterable]='paymentLinker.filterable'
+                        [(ngModel)]='currentInstance.payment'
+                        [(selectedItem)]='currentInstance.payment'
+                        (onSeek)='paymentLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- TransactionTime -->
+            <!-- <div class='form-floating mb-3'>
+                <input #transactionTime
+                   required
+                   id='transactionTime'
+                   name='transactionTime'
+                   class='form-control'
+                   type='datetime'
+                   [(ngModel)]='currentInstance.transactionTime' />
+                <label for='transactionTime'>زمان تراکنش بازپرداخت</label>
+            </div> --> 
+				<!-- Amount -->
+            <div class='form-floating mb-3'>
+                <input #amount
+                   required
+                   id='amount'
+                   name='amount'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.amount' />
+                <label for='amount'>مبلغ بازپرداخت</label>
+            </div> 
+				<!-- وضعیت پرداخت -->
+            <div class='mb-3'>
+                <lookup #paymentStatus
+                        required
+                        name='paymentStatus'
+                        label='وضعیت پرداخت : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='paymentStatusLinker.list$ | async'
+                        [locked]='paymentStatusLinker.locked'
+                        [filterable]='paymentStatusLinker.filterable'
+                        [(ngModel)]='currentInstance.paymentStatus'
+                        [(selectedItem)]='currentInstance.paymentStatus'
+                        (onSeek)='paymentStatusLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- ReferenceNumber -->
+            <div class='form-floating mb-3'>
+                <input #referenceNumber
+                   required
+                   id='referenceNumber'
+                   name='referenceNumber'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.referenceNumber' />
+                <label for='referenceNumber'>شمراه مرجع</label>
+            </div> 
+				<!-- Description -->
+            <div class='form-floating mb-3'>
+                <textarea #description
+                       id='description'
+                       name='description'
+                       class='form-control'
+                       rows='3'
+                       [(ngModel)]='currentInstance.description' ></textarea>
+                <label for='description'>توضیحات</label>
+            </div> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!refundEditUI.valid'
+                  (onSave)='Save(refundEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

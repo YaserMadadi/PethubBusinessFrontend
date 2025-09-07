@@ -1,0 +1,35 @@
+
+<!-- Delete Form of [Trade].[Refund] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("Refund")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #refundDeleteUI='ngForm'
+          (ngSubmit)='onDelete(refundDeleteUI)'>
+        <div class='container'>
+            <presenter name='payment_Id'
+                       title='پرداخت : '
+                       [value]='currentInstance.payment!.descriptor' />
+			<presenter name='transactionTime'
+                       title='زمان تراکنش بازپرداخت : '
+                       [value]='currentInstance.transactionTime | date:"fullDate"' />
+			<presenter name='amount'
+                       title='مبلغ بازپرداخت : '
+                       [value]='currentInstance.amount ' />
+			<presenter name='paymentStatus_Id'
+                       title='وضعیت پرداخت : '
+                       [value]='currentInstance.paymentStatus!.descriptor' />
+			<presenter name='referenceNumber'
+                       title='شمراه مرجع : '
+                       [value]='currentInstance.referenceNumber' />
+			<presenter name='description'
+                       title='توضیحات : '
+                       [value]='currentInstance.description' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(refundDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

@@ -1,0 +1,26 @@
+
+<!-- Delete Form of [Core].[DailyViewReport] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("DailyViewReport")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #dailyViewReportDeleteUI='ngForm'
+          (ngSubmit)='onDelete(dailyViewReportDeleteUI)'>
+        <div class='container'>
+            <presenter name='business_Id'
+                       title='بیزینس : '
+                       [value]='currentInstance.business!.descriptor' />
+			<presenter name='date'
+                       title='تاریخ : '
+                       [value]='currentInstance.date | date:"fullDate"' />
+			<presenter name='viewCount'
+                       title='تعداد بازدید : '
+                       [value]='currentInstance.viewCount | number' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(dailyViewReportDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

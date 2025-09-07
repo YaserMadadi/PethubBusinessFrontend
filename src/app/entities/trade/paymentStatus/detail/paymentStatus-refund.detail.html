@@ -1,0 +1,101 @@
+
+<div class="card text-center">
+    <div class="card-body">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+					<th>پرداخت</th>
+					<th>زمان تراکنش بازپرداخت</th>
+					<th>مبلغ بازپرداخت</th>
+					<th>وضعیت پرداخت</th>
+					<th>شمراه مرجع</th>
+					<th>توضیحات</th>
+					<th></th>
+                </tr>
+                <tr> 
+                    <th></th>
+					
+					<th>
+                        <lookup [items]='paymentLinker.list$ | async'
+                                textField='descriptor'
+                                valueField='id'
+                                [filterable]='paymentLinker.filterable'
+                                [(ngModel)]='filterInstance.payment'
+                                [(selectedItem)]='filterInstance.payment'
+                                (onSeek)='paymentLinker.onSeek($event)'
+                                (onInit)='paymentLinker.onInit($event)'
+                                (selectedItemChange)='onSeek()' />
+                    </th>
+					<th></th>
+					
+					<th>
+                        <input type='number'
+                               class='form-control'
+                               [(ngModel)]='filterInstance.amount'
+                               (input)='onSeek()'
+                               placeholder='جستجو مبلغ بازپرداخت' />
+                    </th>
+					<th></th>
+					
+					<th>
+                        <input type='text'
+                                class='form-control'
+                                [(ngModel)]='filterInstance.referenceNumber'
+                                (input)='onSeek()'
+                                placeholder='جستجو شمراه مرجع' />
+                    </th>
+					
+					<th>
+                        <input type='text'
+                                class='form-control'
+                                [(ngModel)]='filterInstance.description'
+                                (input)='onSeek()'
+                                placeholder='جستجو توضیحات' />
+                    </th>
+					
+					<th class='action'></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(refund of list$ | async; track refund; let i = $index) {
+                <tr (click)='onRowClick(refund)'
+                    (dblclick)='onRowDblClick(refundEditUI, $event)'
+                    [class.table-primary]='currentInstance.id == refund?.id'
+                    (mouseenter)='setIndex(i)'
+                    (mouseleave)='setIndex(-1)'>
+                    <td>{{ i + 1 }}</td>
+					<td>{{ refund.payment!.descriptor }}</td>
+					<td>{{ refund.transactionTime| date:"fullDate" }}</td>
+					<td>{{ refund.amount }}</td>
+					<td>{{ refund.paymentStatus!.descriptor }}</td>
+					<td>{{ refund.referenceNumber }}</td>
+					<td>{{ refund.description }}</td>
+					<td class='action'>
+                        <row-buttons [id]='refund.id'
+                                     route='/trade/refund'
+                                     *ngIf='checkIndex(i)'
+                                     (onEdit)='onEditButtonClick(refundEditUI, refund)' />
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class='card-footer text-body-secondary'>
+        <detail-buttons class='text-end'
+                        [currentInstance_Id]='currentInstance.id'
+                        (addButtonClick)='onAddButtonClick(refundEditUI)'
+                        (editButtonClick)='onEditButtonClick(refundEditUI)'
+                        (deleteButtonClick)='onDeleteButtonClick(refundDeleteUI)'
+                        (refreshButtonClick)='onReload()'>
+        </detail-buttons>
+    </div>
+</div>
+
+<trade-refund-edit #refundEditUI 
+                                [paymentStatusLocked]='true'
+                                (onClosed)='onEditUIClosed($event)'/>
+<trade-refund-delete #refundDeleteUI 
+                                (onClosed)='onDeleteUIClosed($event)'/>
+

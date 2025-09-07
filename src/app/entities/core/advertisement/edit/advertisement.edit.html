@@ -1,0 +1,91 @@
+
+<!-- Edit Form of [Core].[Advertisement] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("آگهی")'
+           (onClosed)='closed(false)'>
+    <form #advertisementEditUI='ngForm'
+          (ngSubmit)='Save(advertisementEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- بیزینس -->
+            <div class='mb-3'>
+                <lookup #business
+                        required
+                        name='business'
+                        label='بیزینس : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='businessLinker.list$ | async'
+                        [locked]='businessLinker.locked'
+                        [filterable]='businessLinker.filterable'
+                        [(ngModel)]='currentInstance.business'
+                        [(selectedItem)]='currentInstance.business'
+                        (onSeek)='businessLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Title -->
+            <div class='form-floating mb-3'>
+                <input #title
+                   required
+                   id='title'
+                   name='title'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.title' />
+                <label for='title'>عنوان</label>
+            </div> 
+				<!-- TagLine -->
+            <div class='form-floating mb-3'>
+                <input #tagLine
+                   required
+                   id='tagLine'
+                   name='tagLine'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.tagLine' />
+                <label for='tagLine'>کلمات کلیدی</label>
+            </div> 
+				<!-- Description -->
+            <div class='form-floating mb-3'>
+                <textarea #description
+                       id='description'
+                       name='description'
+                       class='form-control'
+                       rows='3'
+                       [(ngModel)]='currentInstance.description' ></textarea>
+                <label for='description'>توضیحات</label>
+            </div> 
+				<!-- IsFinal -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsFinal'
+                       name='IsFinal'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isFinal' />
+                <label class='form-check-label' for='IsFinal'>
+                    وضعیت تایید نهایی
+                </label>
+            </div>
+				<!-- IsPaid -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsPaid'
+                       name='IsPaid'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isPaid' />
+                <label class='form-check-label' for='IsPaid'>
+                    وضعیت پرداخت
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!advertisementEditUI.valid'
+                  (onSave)='Save(advertisementEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

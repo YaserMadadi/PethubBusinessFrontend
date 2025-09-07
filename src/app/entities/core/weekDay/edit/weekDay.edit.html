@@ -1,0 +1,41 @@
+
+<!-- Edit Form of [Core].[WeekDay] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("Week Day")'
+           (onClosed)='closed(false)'>
+    <form #weekDayEditUI='ngForm'
+          (ngSubmit)='Save(weekDayEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- Title -->
+            <div class='form-floating mb-3'>
+                <input #title
+                   required
+                   id='title'
+                   name='title'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.title' />
+                <label for='title'>Title</label>
+            </div> 
+				<!-- EnglishTitle -->
+            <div class='form-floating mb-3'>
+                <input #englishTitle
+                   required
+                   id='englishTitle'
+                   name='englishTitle'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.englishTitle' />
+                <label for='englishTitle'>English Title</label>
+            </div> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!weekDayEditUI.valid'
+                  (onSave)='Save(weekDayEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

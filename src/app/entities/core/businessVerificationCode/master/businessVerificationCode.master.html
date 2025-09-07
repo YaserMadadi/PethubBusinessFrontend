@@ -1,0 +1,36 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='Business Verification Code'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='پروفایل صاحب بیزینس'>
+                            {{ currentInstance.businessOwnerProfile?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='نوع تایید'>
+                            {{ currentInstance.verificationType?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='کد'>
+                            {{ currentInstance.code  }}
+                        </presenter-textbox>
+						<presenter-textbox title='زمان تولید'>
+                            {{ currentInstance.generateTime | date:"fullDate" }}
+                        </presenter-textbox>
+						<presenter-textbox title='زمان انقضا'>
+                            {{ currentInstance.expireTime | date:"fullDate" }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                <!-- // there is no detail tab -->
+            </div>
+        </div>
+    </div>
+</div>
+

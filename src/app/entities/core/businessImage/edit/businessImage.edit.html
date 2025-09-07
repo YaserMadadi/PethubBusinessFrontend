@@ -1,0 +1,69 @@
+
+<!-- Edit Form of [Core].[BusinessImage] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("Business Image")'
+           (onClosed)='closed(false)'>
+    <form #businessImageEditUI='ngForm'
+          (ngSubmit)='Save(businessImageEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- Business -->
+            <div class='mb-3'>
+                <lookup #business
+                        required
+                        name='business'
+                        label='Business : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='businessLinker.list$ | async'
+                        [locked]='businessLinker.locked'
+                        [filterable]='businessLinker.filterable'
+                        [(ngModel)]='currentInstance.business'
+                        [(selectedItem)]='currentInstance.business'
+                        (onSeek)='businessLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- ImageUrl -->
+            <div class='form-floating mb-3'>
+                <input #imageUrl
+                   required
+                   id='imageUrl'
+                   name='imageUrl'
+                   class='form-control'
+                   type='url'
+                   [(ngModel)]='currentInstance.imageUrl' />
+                <label for='imageUrl'>Image Url</label>
+            </div> 
+				<!-- Size -->
+            <div class='form-floating mb-3'>
+                <input #size
+                   required
+                   id='size'
+                   name='size'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.size' />
+                <label for='size'>Size</label>
+            </div> 
+				<!-- IsActive -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsActive'
+                       name='IsActive'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isActive' />
+                <label class='form-check-label' for='IsActive'>
+                    Is Active
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!businessImageEditUI.valid'
+                  (onSave)='Save(businessImageEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

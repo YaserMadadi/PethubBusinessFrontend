@@ -1,0 +1,62 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='آگهی'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='بیزینس'>
+                            {{ currentInstance.business?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='عنوان'>
+                            {{ currentInstance.title  }}
+                        </presenter-textbox>
+						<presenter-textbox title='کلمات کلیدی'>
+                            {{ currentInstance.tagLine  }}
+                        </presenter-textbox>
+						<presenter-textbox title='توضیحات'>
+                            {{ currentInstance.description  }}
+                        </presenter-textbox>
+						<presenter-textbox title='وضعیت تایید نهایی'>
+                            {{ currentInstance.isFinal | isActive }}
+                        </presenter-textbox>
+						<presenter-textbox title='وضعیت پرداخت'>
+                            {{ currentInstance.isPaid | have:"Paid":"UnPaid" }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                
+                <c-tabs [activeItemKey]="'advertisementPlan'"
+                        class="m-3 detail-tabs">
+                    <c-tabs-list variant="tabs">
+                        
+                        <button cTab
+                                itemKey='advertisementPlan'
+                                (dblclick)='navigateTo("core/advertisementPlan")'>پلن آگهی</button>
+                        <button cTab
+                                itemKey='advertismentImage'
+                                (dblclick)='navigateTo("core/advertismentImage")'>Advertisment Image</button>
+                    </c-tabs-list>
+                    <c-tabs-content>
+                        
+                        <c-tab-panel class='p-3'
+                                     itemKey='advertisementPlan'>
+                            <core-advertisement-advertisementPlan-detail [advertisement]='currentInstance' />
+                        </c-tab-panel>
+                        <c-tab-panel class='p-3'
+                                     itemKey='advertismentImage'>
+                            <core-advertisement-advertismentImage-detail [advertisement]='currentInstance' />
+                        </c-tab-panel>
+                    </c-tabs-content>
+                </c-tabs>
+            </div>
+        </div>
+    </div>
+</div>
+

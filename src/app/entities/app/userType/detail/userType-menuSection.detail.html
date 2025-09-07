@@ -1,0 +1,64 @@
+
+<div class="card text-center">
+    <div class="card-body">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+					<th>عنوان</th>
+					<th>نوع دسترسی</th>
+					<th></th>
+                </tr>
+                <tr> 
+                    <th></th>
+					
+					<th>
+                        <input type='text'
+                                class='form-control'
+                                [(ngModel)]='filterInstance.name'
+                                (input)='onSeek()'
+                                placeholder='جستجو عنوان' />
+                    </th>
+					<th></th>
+					
+					<th class='action'></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(menuSection of list$ | async; track menuSection; let i = $index) {
+                <tr (click)='onRowClick(menuSection)'
+                    (dblclick)='onRowDblClick(menuSectionEditUI, $event)'
+                    [class.table-primary]='currentInstance.id == menuSection?.id'
+                    (mouseenter)='setIndex(i)'
+                    (mouseleave)='setIndex(-1)'>
+                    <td>{{ i + 1 }}</td>
+					<td>{{ menuSection.name }}</td>
+					<td>{{ menuSection.userType!.descriptor }}</td>
+					<td class='action'>
+                        <row-buttons [id]='menuSection.id'
+                                     route='/app/menuSection'
+                                     *ngIf='checkIndex(i)'
+                                     (onEdit)='onEditButtonClick(menuSectionEditUI, menuSection)' />
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class='card-footer text-body-secondary'>
+        <detail-buttons class='text-end'
+                        [currentInstance_Id]='currentInstance.id'
+                        (addButtonClick)='onAddButtonClick(menuSectionEditUI)'
+                        (editButtonClick)='onEditButtonClick(menuSectionEditUI)'
+                        (deleteButtonClick)='onDeleteButtonClick(menuSectionDeleteUI)'
+                        (refreshButtonClick)='onReload()'>
+        </detail-buttons>
+    </div>
+</div>
+
+<app-menuSection-edit #menuSectionEditUI 
+                                [userTypeLocked]='true'
+                                (onClosed)='onEditUIClosed($event)'/>
+<app-menuSection-delete #menuSectionDeleteUI 
+                                (onClosed)='onDeleteUIClosed($event)'/>
+

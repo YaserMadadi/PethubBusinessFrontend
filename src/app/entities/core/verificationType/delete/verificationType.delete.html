@@ -1,0 +1,20 @@
+
+<!-- Delete Form of [Core].[VerificationType] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("VerificationType")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #verificationTypeDeleteUI='ngForm'
+          (ngSubmit)='onDelete(verificationTypeDeleteUI)'>
+        <div class='container'>
+            <presenter name='title'
+                       title='عنوان : '
+                       [value]='currentInstance.title' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(verificationTypeDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

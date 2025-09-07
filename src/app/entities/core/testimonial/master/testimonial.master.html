@@ -1,0 +1,39 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='Testimonial'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='Business'>
+                            {{ currentInstance.business?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='Name'>
+                            {{ currentInstance.name  }}
+                        </presenter-textbox>
+						<presenter-textbox title='Position'>
+                            {{ currentInstance.position  }}
+                        </presenter-textbox>
+						<presenter-textbox title='Industry'>
+                            {{ currentInstance.industry?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='Context'>
+                            {{ currentInstance.context  }}
+                        </presenter-textbox>
+						<presenter-textbox title='Is Confirmed'>
+                            {{ currentInstance.isConfirmed | isActive }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                <!-- // there is no detail tab -->
+            </div>
+        </div>
+    </div>
+</div>
+

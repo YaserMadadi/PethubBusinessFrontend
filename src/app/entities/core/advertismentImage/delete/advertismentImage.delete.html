@@ -1,0 +1,29 @@
+
+<!-- Delete Form of [Core].[AdvertismentImage] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("AdvertismentImage")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #advertismentImageDeleteUI='ngForm'
+          (ngSubmit)='onDelete(advertismentImageDeleteUI)'>
+        <div class='container'>
+            <presenter name='advertisement_Id'
+                       title='Advertisement : '
+                       [value]='currentInstance.advertisement!.descriptor' />
+			<presenter name='imageUrl'
+                       title='Image Url : '
+                       [value]='currentInstance.imageUrl' />
+			<presenter name='size'
+                       title='Size : '
+                       [value]='currentInstance.size | number' />
+			<presenter name='isActive'
+                       title='Is Active : '
+                       [value]='currentInstance.isActive | isActive' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(advertismentImageDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

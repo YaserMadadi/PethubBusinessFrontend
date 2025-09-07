@@ -1,0 +1,83 @@
+
+<div class="card text-center">
+    <div class="card-body">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+					<th>Entity</th>
+					<th>Title</th>
+					<th>Method Name</th>
+					<th>Is Active</th>
+					<th></th>
+                </tr>
+                <tr> 
+                    <th></th>
+					<th></th>
+					
+					<th>
+                        <input type='text'
+                                class='form-control'
+                                [(ngModel)]='filterInstance.title'
+                                (input)='onSeek()'
+                                placeholder='جستجو Title' />
+                    </th>
+					
+					<th>
+                        <input type='text'
+                                class='form-control'
+                                [(ngModel)]='filterInstance.methodName'
+                                (input)='onSeek()'
+                                placeholder='جستجو Method Name' />
+                    </th>
+					
+					<th>
+                        <input type='checkbox'
+                               [(ngModel)]='filterInstance.isActive'
+                               (change)='onSeek()'
+                               placeholder='جستجو Is Active' />
+                    </th>
+					
+					<th class='action'></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(quickAddMenuItem of list$ | async; track quickAddMenuItem; let i = $index) {
+                <tr (click)='onRowClick(quickAddMenuItem)'
+                    (dblclick)='onRowDblClick(quickAddMenuItemEditUI, $event)'
+                    [class.table-primary]='currentInstance.id == quickAddMenuItem?.id'
+                    (mouseenter)='setIndex(i)'
+                    (mouseleave)='setIndex(-1)'>
+                    <td>{{ i + 1 }}</td>
+					<td>{{ quickAddMenuItem.entity!.descriptor }}</td>
+					<td>{{ quickAddMenuItem.title }}</td>
+					<td>{{ quickAddMenuItem.methodName }}</td>
+					<td>{{ quickAddMenuItem.isActive| isActive }}</td>
+					<td class='action'>
+                        <row-buttons [id]='quickAddMenuItem.id'
+                                     route='/infra/quickAddMenuItem'
+                                     *ngIf='checkIndex(i)'
+                                     (onEdit)='onEditButtonClick(quickAddMenuItemEditUI, quickAddMenuItem)' />
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class='card-footer text-body-secondary'>
+        <detail-buttons class='text-end'
+                        [currentInstance_Id]='currentInstance.id'
+                        (addButtonClick)='onAddButtonClick(quickAddMenuItemEditUI)'
+                        (editButtonClick)='onEditButtonClick(quickAddMenuItemEditUI)'
+                        (deleteButtonClick)='onDeleteButtonClick(quickAddMenuItemDeleteUI)'
+                        (refreshButtonClick)='onReload()'>
+        </detail-buttons>
+    </div>
+</div>
+
+<infra-quickAddMenuItem-edit #quickAddMenuItemEditUI 
+                                [entityLocked]='true'
+                                (onClosed)='onEditUIClosed($event)'/>
+<infra-quickAddMenuItem-delete #quickAddMenuItemDeleteUI 
+                                (onClosed)='onDeleteUIClosed($event)'/>
+

@@ -1,0 +1,74 @@
+
+<!-- Edit Form of [Core].[StaffRole] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("گروه های کاربری پرسنل")'
+           (onClosed)='closed(false)'>
+    <form #staffRoleEditUI='ngForm'
+          (ngSubmit)='Save(staffRoleEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- پرسنل -->
+            <div class='mb-3'>
+                <lookup #staff
+                        required
+                        name='staff'
+                        label='پرسنل : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='staffLinker.list$ | async'
+                        [locked]='staffLinker.locked'
+                        [filterable]='staffLinker.filterable'
+                        [(ngModel)]='currentInstance.staff'
+                        [(selectedItem)]='currentInstance.staff'
+                        (onSeek)='staffLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- گروه کاربری -->
+            <div class='mb-3'>
+                <lookup #role
+                        required
+                        name='role'
+                        label='گروه کاربری : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='roleLinker.list$ | async'
+                        [locked]='roleLinker.locked'
+                        [filterable]='roleLinker.filterable'
+                        [(ngModel)]='currentInstance.role'
+                        [(selectedItem)]='currentInstance.role'
+                        (onSeek)='roleLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- IsSuspend -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsSuspend'
+                       name='IsSuspend'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isSuspend' />
+                <label class='form-check-label' for='IsSuspend'>
+                    تعلیق موقت
+                </label>
+            </div>
+				<!-- AssignDate -->
+            <!-- <div class='form-floating mb-3'>
+                <input #assignDate
+                   required
+                   id='assignDate'
+                   name='assignDate'
+                   class='form-control'
+                   type='datetime'
+                   [(ngModel)]='currentInstance.assignDate' />
+                <label for='assignDate'>تاریخ اعطای مجوز</label>
+            </div> --> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!staffRoleEditUI.valid'
+                  (onSave)='Save(staffRoleEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

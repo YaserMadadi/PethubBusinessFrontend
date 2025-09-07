@@ -1,0 +1,32 @@
+
+<!-- Delete Form of [Core].[BusinessActiveTime] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("BusinessActiveTime")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #businessActiveTimeDeleteUI='ngForm'
+          (ngSubmit)='onDelete(businessActiveTimeDeleteUI)'>
+        <div class='container'>
+            <presenter name='business_Id'
+                       title='Business : '
+                       [value]='currentInstance.business!.descriptor' />
+			<presenter name='weekDay_Id'
+                       title='Week Day : '
+                       [value]='currentInstance.weekDay!.descriptor' />
+			<presenter name='from'
+                       title='From : '
+                       [value]='currentInstance.from' />
+			<presenter name='to'
+                       title='To : '
+                       [value]='currentInstance.to' />
+			<presenter name='isActive'
+                       title='Is Active : '
+                       [value]='currentInstance.isActive | isActive' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(businessActiveTimeDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

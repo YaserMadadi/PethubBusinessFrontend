@@ -1,0 +1,20 @@
+
+<!-- Delete Form of [Core].[ContactType] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("ContactType")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #contactTypeDeleteUI='ngForm'
+          (ngSubmit)='onDelete(contactTypeDeleteUI)'>
+        <div class='container'>
+            <presenter name='title'
+                       title='عنوان : '
+                       [value]='currentInstance.title' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(contactTypeDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

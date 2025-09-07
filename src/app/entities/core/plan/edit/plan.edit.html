@@ -1,0 +1,112 @@
+
+<!-- Edit Form of [Core].[Plan] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("تعرفه درج آگهی")'
+           (onClosed)='closed(false)'>
+    <form #planEditUI='ngForm'
+          (ngSubmit)='Save(planEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- Title -->
+            <div class='form-floating mb-3'>
+                <input #title
+                   required
+                   id='title'
+                   name='title'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.title' />
+                <label for='title'>عنوان</label>
+            </div> 
+				<!-- نوع آگهی -->
+            <div class='mb-3'>
+                <lookup #advertisementType
+                        required
+                        name='advertisementType'
+                        label='نوع آگهی : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='advertisementTypeLinker.list$ | async'
+                        [locked]='advertisementTypeLinker.locked'
+                        [filterable]='advertisementTypeLinker.filterable'
+                        [(ngModel)]='currentInstance.advertisementType'
+                        [(selectedItem)]='currentInstance.advertisementType'
+                        (onSeek)='advertisementTypeLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- جایگاه تبلیغ -->
+            <div class='mb-3'>
+                <lookup #placement
+                        required
+                        name='placement'
+                        label='جایگاه تبلیغ : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='placementLinker.list$ | async'
+                        [locked]='placementLinker.locked'
+                        [filterable]='placementLinker.filterable'
+                        [(ngModel)]='currentInstance.placement'
+                        [(selectedItem)]='currentInstance.placement'
+                        (onSeek)='placementLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- مدت زمان -->
+            <div class='mb-3'>
+                <lookup #duration
+                        required
+                        name='duration'
+                        label='مدت زمان : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='durationLinker.list$ | async'
+                        [locked]='durationLinker.locked'
+                        [filterable]='durationLinker.filterable'
+                        [(ngModel)]='currentInstance.duration'
+                        [(selectedItem)]='currentInstance.duration'
+                        (onSeek)='durationLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Price -->
+            <div class='form-floating mb-3'>
+                <input #price
+                   required
+                   id='price'
+                   name='price'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.price' />
+                <label for='price'>مبلغ پکیج</label>
+            </div> 
+				<!-- PricePerDay -->
+            <div class='form-floating mb-3'>
+                <input #pricePerDay
+                   required
+                   id='pricePerDay'
+                   name='pricePerDay'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.pricePerDay' />
+                <label for='pricePerDay'>هزینه روزانه</label>
+            </div> 
+				<!-- IsActive -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsActive'
+                       name='IsActive'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isActive' />
+                <label class='form-check-label' for='IsActive'>
+                    وضعیت
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!planEditUI.valid'
+                  (onSave)='Save(planEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

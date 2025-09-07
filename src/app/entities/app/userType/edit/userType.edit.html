@@ -1,0 +1,41 @@
+
+<!-- Edit Form of [App].[UserType] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("نوع دسترسی")'
+           (onClosed)='closed(false)'>
+    <form #userTypeEditUI='ngForm'
+          (ngSubmit)='Save(userTypeEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- Title -->
+            <div class='form-floating mb-3'>
+                <input #title
+                   required
+                   id='title'
+                   name='title'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.title' />
+                <label for='title'>عنوان</label>
+            </div> 
+				<!-- Description -->
+            <div class='form-floating mb-3'>
+                <input #description
+                   required
+                   id='description'
+                   name='description'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.description' />
+                <label for='description'>توضیحات</label>
+            </div> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!userTypeEditUI.valid'
+                  (onSave)='Save(userTypeEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

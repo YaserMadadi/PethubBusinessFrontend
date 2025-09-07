@@ -1,0 +1,56 @@
+
+<!-- Edit Form of [Core].[StaffRoleSuspensionResolve] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("رفع تعلیق عضویت")'
+           (onClosed)='closed(false)'>
+    <form #staffRoleSuspensionResolveEditUI='ngForm'
+          (ngSubmit)='Save(staffRoleSuspensionResolveEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- مشخصات تعلیق عضویت -->
+            <div class='mb-3'>
+                <lookup #staffRoleSuspension
+                        required
+                        name='staffRoleSuspension'
+                        label='مشخصات تعلیق عضویت : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='staffRoleSuspensionLinker.list$ | async'
+                        [locked]='staffRoleSuspensionLinker.locked'
+                        [filterable]='staffRoleSuspensionLinker.filterable'
+                        [(ngModel)]='currentInstance.staffRoleSuspension'
+                        [(selectedItem)]='currentInstance.staffRoleSuspension'
+                        (onSeek)='staffRoleSuspensionLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Time -->
+            <!-- <div class='form-floating mb-3'>
+                <input #time
+                   required
+                   id='time'
+                   name='time'
+                   class='form-control'
+                   type='datetime'
+                   [(ngModel)]='currentInstance.time' />
+                <label for='time'>زمان</label>
+            </div> --> 
+				<!-- Description -->
+            <div class='form-floating mb-3'>
+                <textarea #description
+                       id='description'
+                       name='description'
+                       class='form-control'
+                       rows='3'
+                       [(ngModel)]='currentInstance.description' ></textarea>
+                <label for='description'>توضیحات رفع تعلیق</label>
+            </div> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!staffRoleSuspensionResolveEditUI.valid'
+                  (onSave)='Save(staffRoleSuspensionResolveEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

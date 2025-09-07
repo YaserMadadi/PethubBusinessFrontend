@@ -1,0 +1,130 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='تعرفه درج آگهی'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(planEditUI)'
+                              (editButtonClick)='editRecord(planEditUI)'
+                              (deleteButtonClick)='deleteRecord(planDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>عنوان</th>
+						<th>نوع آگهی</th>
+						<th>جایگاه تبلیغ</th>
+						<th>مدت زمان</th>
+						<th>مبلغ پکیج</th>
+						<th>هزینه روزانه</th>
+						<th>وضعیت</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.title'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو عنوان' /></th>
+							<th>
+                                <lookup [items]='advertisementTypeLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='advertisementTypeLinker.filterable'
+                                        [(ngModel)]='filterInstance.advertisementType'
+                                        [(selectedItem)]='filterInstance.advertisementType'
+                                        (onSeek)='advertisementTypeLinker.onSeek($event)'
+                                        (onInit)='advertisementTypeLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th>
+                                <lookup [items]='placementLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='placementLinker.filterable'
+                                        [(ngModel)]='filterInstance.placement'
+                                        [(selectedItem)]='filterInstance.placement'
+                                        (onSeek)='placementLinker.onSeek($event)'
+                                        (onInit)='placementLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th>
+                                <lookup [items]='durationLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='durationLinker.filterable'
+                                        [(ngModel)]='filterInstance.duration'
+                                        [(selectedItem)]='filterInstance.duration'
+                                        (onSeek)='durationLinker.onSeek($event)'
+                                        (onInit)='durationLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th><input type='number'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.price'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو مبلغ پکیج' /></th>
+							<th><input type='number'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.pricePerDay'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو هزینه روزانه' /></th>
+							<th><input type='checkbox'
+                                       [(ngModel)]='filterInstance.isActive'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو وضعیت' /></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(plan of list$ | async; track plan; let i = $index) {
+                        <tr (click)='onSelect(plan)'
+                            (dblclick)='onDoubleClick(planEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == plan.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ plan.title }}</td>
+							<td>{{ plan.advertisementType?.descriptor }}</td>
+							<td>{{ plan.placement?.descriptor }}</td>
+							<td>{{ plan.duration?.descriptor }}</td>
+							<td>{{ plan.price }}</td>
+							<td>{{ plan.pricePerDay }}</td>
+							<td width='100px'>
+                                <input type='checkbox' 
+                                       [checked]='plan.isActive' 
+                                       disabled />
+                            </td>
+                            <td>
+                                <row-buttons route='/core/plan'
+                                             (onEdit)='editRecord(planEditUI, plan)'
+                                             [id]='plan.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<core-plan-edit #planEditUI
+                 (onClosed)='onEditClosed($event)' />
+<core-plan-delete #planDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+<core-advertisementPlan-edit #advertisementPlanEditUI
+                        [planLocked]='true' />

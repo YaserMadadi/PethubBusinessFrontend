@@ -1,0 +1,68 @@
+
+<!-- Edit Form of [Trade].[Discount] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("تخفیفات")'
+           (onClosed)='closed(false)'>
+    <form #discountEditUI='ngForm'
+          (ngSubmit)='Save(discountEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- Title -->
+            <div class='form-floating mb-3'>
+                <input #title
+                   required
+                   id='title'
+                   name='title'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.title' />
+                <label for='title'>عنوان</label>
+            </div> 
+				<!-- Description -->
+            <div class='form-floating mb-3'>
+                <input #description
+                   required
+                   id='description'
+                   name='description'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.description' />
+                <label for='description'>توضیحات</label>
+            </div> 
+				<!-- نوع تخفیف -->
+            <div class='mb-3'>
+                <lookup #discountType
+                        required
+                        name='discountType'
+                        label='نوع تخفیف : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='discountTypeLinker.list$ | async'
+                        [locked]='discountTypeLinker.locked'
+                        [filterable]='discountTypeLinker.filterable'
+                        [(ngModel)]='currentInstance.discountType'
+                        [(selectedItem)]='currentInstance.discountType'
+                        (onSeek)='discountTypeLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Value -->
+            <div class='form-floating mb-3'>
+                <input #value
+                   required
+                   id='value'
+                   name='value'
+                   class='form-control'
+                   type='number'
+                   [(ngModel)]='currentInstance.value' />
+                <label for='value'>مقدار</label>
+            </div> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!discountEditUI.valid'
+                  (onSave)='Save(discountEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

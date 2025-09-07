@@ -1,0 +1,26 @@
+
+<!-- Delete Form of [Core].[BusinessKeyword] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("BusinessKeyword")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #businessKeywordDeleteUI='ngForm'
+          (ngSubmit)='onDelete(businessKeywordDeleteUI)'>
+        <div class='container'>
+            <presenter name='business_Id'
+                       title='بیزینس : '
+                       [value]='currentInstance.business!.descriptor' />
+			<presenter name='keyword'
+                       title='کلمه کلیدی : '
+                       [value]='currentInstance.keyword' />
+			<presenter name='isActive'
+                       title='وضعیت : '
+                       [value]='currentInstance.isActive | isActive' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(businessKeywordDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

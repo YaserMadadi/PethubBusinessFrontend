@@ -1,0 +1,26 @@
+
+<!-- Delete Form of [Core].[Duration] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("Duration")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #durationDeleteUI='ngForm'
+          (ngSubmit)='onDelete(durationDeleteUI)'>
+        <div class='container'>
+            <presenter name='title'
+                       title='عنوان : '
+                       [value]='currentInstance.title' />
+			<presenter name='dayCount'
+                       title='تعداد روز : '
+                       [value]='currentInstance.dayCount | number' />
+			<presenter name='isActive'
+                       title='وضعیت : '
+                       [value]='currentInstance.isActive | isActive' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(durationDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

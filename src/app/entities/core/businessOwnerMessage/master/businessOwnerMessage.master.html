@@ -1,0 +1,39 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='Business Owner Message'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='Business Owner Profile'>
+                            {{ currentInstance.businessOwnerProfile?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='Title'>
+                            {{ currentInstance.title  }}
+                        </presenter-textbox>
+						<presenter-textbox title='Context'>
+                            {{ currentInstance.context  }}
+                        </presenter-textbox>
+						<presenter-textbox title='Message Type'>
+                            {{ currentInstance.messageType?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='Send Date'>
+                            {{ currentInstance.sendDate | date:"fullDate" }}
+                        </presenter-textbox>
+						<presenter-textbox title='View Date'>
+                            {{ currentInstance.viewDate | date:"fullDate" }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                <!-- // there is no detail tab -->
+            </div>
+        </div>
+    </div>
+</div>
+

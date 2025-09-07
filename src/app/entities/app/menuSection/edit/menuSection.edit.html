@@ -1,0 +1,46 @@
+
+<!-- Edit Form of [App].[MenuSection] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("گروه منو")'
+           (onClosed)='closed(false)'>
+    <form #menuSectionEditUI='ngForm'
+          (ngSubmit)='Save(menuSectionEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- Name -->
+            <div class='form-floating mb-3'>
+                <input #name
+                   required
+                   id='name'
+                   name='name'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.name' />
+                <label for='name'>عنوان</label>
+            </div> 
+				<!-- نوع دسترسی -->
+            <div class='mb-3'>
+                <lookup #userType
+                        required
+                        name='userType'
+                        label='نوع دسترسی : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='userTypeLinker.list$ | async'
+                        [locked]='userTypeLinker.locked'
+                        [filterable]='userTypeLinker.filterable'
+                        [(ngModel)]='currentInstance.userType'
+                        [(selectedItem)]='currentInstance.userType'
+                        (onSeek)='userTypeLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!menuSectionEditUI.valid'
+                  (onSave)='Save(menuSectionEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

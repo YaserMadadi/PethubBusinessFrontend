@@ -1,0 +1,75 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='رفع تعلیق عضویت'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(staffRoleSuspensionResolveEditUI)'
+                              (editButtonClick)='editRecord(staffRoleSuspensionResolveEditUI)'
+                              (deleteButtonClick)='deleteRecord(staffRoleSuspensionResolveDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>مشخصات تعلیق عضویت</th>
+				<!-- Time -->
+						<th>زمان</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th>
+                                <lookup [items]='staffRoleSuspensionLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='staffRoleSuspensionLinker.filterable'
+                                        [(ngModel)]='filterInstance.staffRoleSuspension'
+                                        [(selectedItem)]='filterInstance.staffRoleSuspension'
+                                        (onSeek)='staffRoleSuspensionLinker.onSeek($event)'
+                                        (onInit)='staffRoleSuspensionLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th><!-- Time --></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(staffRoleSuspensionResolve of list$ | async; track staffRoleSuspensionResolve; let i = $index) {
+                        <tr (click)='onSelect(staffRoleSuspensionResolve)'
+                            (dblclick)='onDoubleClick(staffRoleSuspensionResolveEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == staffRoleSuspensionResolve.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ staffRoleSuspensionResolve.staffRoleSuspension?.descriptor }}</td>
+							<td>{{ staffRoleSuspensionResolve.time| date:"fullDate" }}</td>
+                            <td>
+                                <row-buttons route='/core/staffRoleSuspensionResolve'
+                                             (onEdit)='editRecord(staffRoleSuspensionResolveEditUI, staffRoleSuspensionResolve)'
+                                             [id]='staffRoleSuspensionResolve.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<core-staffRoleSuspensionResolve-edit #staffRoleSuspensionResolveEditUI
+                 (onClosed)='onEditClosed($event)' />
+<core-staffRoleSuspensionResolve-delete #staffRoleSuspensionResolveDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+

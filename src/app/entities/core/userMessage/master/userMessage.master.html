@@ -1,0 +1,39 @@
+
+<div class='container'>
+    <div class='row'>
+        <div class='col-12'>
+            <div class='card'>
+                <index-header class='card-header' 
+                          title='پیام'
+                          [info]='currentInstance.info' />
+                <div class='card-body'>
+                    <div class='container'>
+                        <presenter-textbox title='پروفایل کاربر'>
+                            {{ currentInstance.userProfile?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='عنوان'>
+                            {{ currentInstance.title  }}
+                        </presenter-textbox>
+						<presenter-textbox title='پیام'>
+                            {{ currentInstance.context  }}
+                        </presenter-textbox>
+						<presenter-textbox title='نوع پیام'>
+                            {{ currentInstance.messageType?.descriptor }}
+                        </presenter-textbox>
+						<presenter-textbox title='تاریخ ارسال'>
+                            {{ currentInstance.sendDate | date:"fullDate" }}
+                        </presenter-textbox>
+						<presenter-textbox title='تاریخ مشاهده'>
+                            {{ currentInstance.viewDate | date:"fullDate" }}
+                        </presenter-textbox>
+                    </div>
+                </div>
+                <div class='card-footer text-end'>
+                    <master-buttons (onRefreshClick)='onLoad()' />
+                </div>
+                <!-- // there is no detail tab -->
+            </div>
+        </div>
+    </div>
+</div>
+

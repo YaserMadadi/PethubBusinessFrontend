@@ -1,0 +1,91 @@
+
+<div class="card text-center">
+    <div class="card-body">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+					<th>پروفایل کاربر</th>
+					<th>بیزینس</th>
+					<th>زمان</th>
+					<th>امتیاز</th>
+					<th>توضیحات</th>
+					<th></th>
+                </tr>
+                <tr> 
+                    <th></th>
+					<th></th>
+					
+					<th>
+                        <lookup [items]='businessLinker.list$ | async'
+                                textField='descriptor'
+                                valueField='id'
+                                [filterable]='businessLinker.filterable'
+                                [(ngModel)]='filterInstance.business'
+                                [(selectedItem)]='filterInstance.business'
+                                (onSeek)='businessLinker.onSeek($event)'
+                                (onInit)='businessLinker.onInit($event)'
+                                (selectedItemChange)='onSeek()' />
+                    </th>
+					<th></th>
+					
+					<th>
+                        <input type='number'
+                               class='form-control'
+                               [(ngModel)]='filterInstance.rate'
+                               (input)='onSeek()'
+                               placeholder='جستجو امتیاز' />
+                    </th>
+					
+					<th>
+                        <input type='text'
+                                class='form-control'
+                                [(ngModel)]='filterInstance.comment'
+                                (input)='onSeek()'
+                                placeholder='جستجو توضیحات' />
+                    </th>
+					
+					<th class='action'></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(businessReview of list$ | async; track businessReview; let i = $index) {
+                <tr (click)='onRowClick(businessReview)'
+                    (dblclick)='onRowDblClick(businessReviewEditUI, $event)'
+                    [class.table-primary]='currentInstance.id == businessReview?.id'
+                    (mouseenter)='setIndex(i)'
+                    (mouseleave)='setIndex(-1)'>
+                    <td>{{ i + 1 }}</td>
+					<td>{{ businessReview.userProfile!.descriptor }}</td>
+					<td>{{ businessReview.business!.descriptor }}</td>
+					<td>{{ businessReview.dateTime| date:"fullDate" }}</td>
+					<td>{{ businessReview.rate| number }}</td>
+					<td>{{ businessReview.comment }}</td>
+					<td class='action'>
+                        <row-buttons [id]='businessReview.id'
+                                     route='/core/businessReview'
+                                     *ngIf='checkIndex(i)'
+                                     (onEdit)='onEditButtonClick(businessReviewEditUI, businessReview)' />
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class='card-footer text-body-secondary'>
+        <detail-buttons class='text-end'
+                        [currentInstance_Id]='currentInstance.id'
+                        (addButtonClick)='onAddButtonClick(businessReviewEditUI)'
+                        (editButtonClick)='onEditButtonClick(businessReviewEditUI)'
+                        (deleteButtonClick)='onDeleteButtonClick(businessReviewDeleteUI)'
+                        (refreshButtonClick)='onReload()'>
+        </detail-buttons>
+    </div>
+</div>
+
+<core-businessReview-edit #businessReviewEditUI 
+                                [userProfileLocked]='true'
+                                (onClosed)='onEditUIClosed($event)'/>
+<core-businessReview-delete #businessReviewDeleteUI 
+                                (onClosed)='onDeleteUIClosed($event)'/>
+

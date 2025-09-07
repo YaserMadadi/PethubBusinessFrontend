@@ -1,0 +1,74 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='انواع تایید'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(verificationTypeEditUI)'
+                              (editButtonClick)='editRecord(verificationTypeEditUI)'
+                              (deleteButtonClick)='deleteRecord(verificationTypeDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>Id</th>
+						<th>عنوان</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th><input type='number'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.id'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو Id' /></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.title'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو عنوان' /></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(verificationType of list$ | async; track verificationType; let i = $index) {
+                        <tr (click)='onSelect(verificationType)'
+                            (dblclick)='onDoubleClick(verificationTypeEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == verificationType.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ verificationType.id | number }}</td>
+							<td>{{ verificationType.title }}</td>
+                            <td>
+                                <row-buttons route='/core/verificationType'
+                                             (onEdit)='editRecord(verificationTypeEditUI, verificationType)'
+                                             [id]='verificationType.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<core-verificationType-edit #verificationTypeEditUI
+                 (onClosed)='onEditClosed($event)' />
+<core-verificationType-delete #verificationTypeDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+<core-businessVerificationCode-edit #businessVerificationCodeEditUI
+                        [verificationTypeLocked]='true' />

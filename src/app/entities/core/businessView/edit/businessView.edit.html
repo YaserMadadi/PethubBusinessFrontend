@@ -1,0 +1,57 @@
+
+<!-- Edit Form of [Core].[BusinessView] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("آمار بازدید")'
+           (onClosed)='closed(false)'>
+    <form #businessViewEditUI='ngForm'
+          (ngSubmit)='Save(businessViewEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- بیزینس -->
+            <div class='mb-3'>
+                <lookup #business
+                        required
+                        name='business'
+                        label='بیزینس : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='businessLinker.list$ | async'
+                        [locked]='businessLinker.locked'
+                        [filterable]='businessLinker.filterable'
+                        [(ngModel)]='currentInstance.business'
+                        [(selectedItem)]='currentInstance.business'
+                        (onSeek)='businessLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Date -->
+            <!-- <div class='form-floating mb-3'>
+                <input #date
+                   required
+                   id='date'
+                   name='date'
+                   class='form-control'
+                   type='date'
+                   [(ngModel)]='currentInstance.date' />
+                <label for='date'>تاریخ</label>
+            </div> --> 
+				<!-- Time -->
+            <div class='form-floating mb-3'>
+                <input #time
+                   required
+                   id='time'
+                   name='time'
+                   class='form-control'
+                   type='time'
+                   [(ngModel)]='currentInstance.time' />
+                <label for='time'>زمان</label>
+            </div> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!businessViewEditUI.valid'
+                  (onSave)='Save(businessViewEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

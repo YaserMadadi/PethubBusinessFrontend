@@ -1,0 +1,30 @@
+
+<!-- Edit Form of [Core].[VerificationType] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("انواع تایید")'
+           (onClosed)='closed(false)'>
+    <form #verificationTypeEditUI='ngForm'
+          (ngSubmit)='Save(verificationTypeEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- Title -->
+            <div class='form-floating mb-3'>
+                <input #title
+                   required
+                   id='title'
+                   name='title'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.title' />
+                <label for='title'>عنوان</label>
+            </div> 
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!verificationTypeEditUI.valid'
+                  (onSave)='Save(verificationTypeEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>

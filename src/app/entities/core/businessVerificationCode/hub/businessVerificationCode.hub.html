@@ -1,0 +1,100 @@
+
+<div class='row'>
+    <div class='col-12'>
+        <div class='card'>
+            <index-header class='card-header' 
+                          title='Business Verification Code'
+                          [info]='currentInstance.info' />
+            <div class='card-body'>
+                <index-button [currentInstance]='currentInstance'
+                              (addButtonClick)='addRecord(businessVerificationCodeEditUI)'
+                              (editButtonClick)='editRecord(businessVerificationCodeEditUI)'
+                              (deleteButtonClick)='deleteRecord(businessVerificationCodeDeleteUI)' 
+                              (refreshButtonClick)='onRefresh()'
+                              [quickAddItems]='quickAddItems'
+                              [linkedEntityItems]='linkedEntityItems'/>
+                <hr>
+                <table class='table table-striped table-hover'>
+                    <thead>
+                        <tr>
+                            <th class='row-number'></th>
+						<th>پروفایل صاحب بیزینس</th>
+						<th>نوع تایید</th>
+						<th>کد</th>
+				<!-- GenerateTime -->
+						<th>زمان تولید</th>
+				<!-- ExpireTime -->
+						<th>زمان انقضا</th>
+						<th class='action'>Action</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+							<th>
+                                <lookup [items]='businessOwnerProfileLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='businessOwnerProfileLinker.filterable'
+                                        [(ngModel)]='filterInstance.businessOwnerProfile'
+                                        [(selectedItem)]='filterInstance.businessOwnerProfile'
+                                        (onSeek)='businessOwnerProfileLinker.onSeek($event)'
+                                        (onInit)='businessOwnerProfileLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th>
+                                <lookup [items]='verificationTypeLinker.list$ | async'
+                                        [textField]='"descriptor"'
+                                        [valueField]='"id"'
+                                        [filterable]='verificationTypeLinker.filterable'
+                                        [(ngModel)]='filterInstance.verificationType'
+                                        [(selectedItem)]='filterInstance.verificationType'
+                                        (onSeek)='verificationTypeLinker.onSeek($event)'
+                                        (onInit)='verificationTypeLinker.onInit($event)'
+                                        (selectedItemChange)='onSeek()'>
+                                </lookup></th>
+							<th>
+                                <input type='text'
+                                       class='form-control'
+                                       [(ngModel)]='filterInstance.code'
+                                       (input)='onSeek()'
+                                       placeholder='جستجو کد' /></th>
+							<th><!-- GenerateTime --></th>
+							<th><!-- ExpireTime --></th>
+							<th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for(businessVerificationCode of list$ | async; track businessVerificationCode; let i = $index) {
+                        <tr (click)='onSelect(businessVerificationCode)'
+                            (dblclick)='onDoubleClick(businessVerificationCodeEditUI, $event)'
+                            [class.table-primary]='currentInstance.id == businessVerificationCode.id'
+                            (mouseenter)='setIndex(i)'
+                            (mouseleave)='setIndex(-1)'
+                            class='table-row-hover'>
+                            <td class='row-number'>{{ i+1 }}</td>
+							<td>{{ businessVerificationCode.businessOwnerProfile?.descriptor }}</td>
+							<td>{{ businessVerificationCode.verificationType?.descriptor }}</td>
+							<td>{{ businessVerificationCode.code }}</td>
+							<td>{{ businessVerificationCode.generateTime| date:"fullDate" }}</td>
+							<td>{{ businessVerificationCode.expireTime| date:"fullDate" }}</td>
+                            <td>
+                                <row-buttons route='/core/businessVerificationCode'
+                                             (onEdit)='editRecord(businessVerificationCodeEditUI, businessVerificationCode)'
+                                             [id]='businessVerificationCode.id'  
+                                             *ngIf='checkIndex(i)'/>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<core-businessVerificationCode-edit #businessVerificationCodeEditUI
+                 (onClosed)='onEditClosed($event)' />
+<core-businessVerificationCode-delete #businessVerificationCodeDeleteUI
+                   (onClosed)='onDeleteClosed($event)' />
+
+

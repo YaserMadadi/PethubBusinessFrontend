@@ -1,0 +1,23 @@
+
+<!-- Delete Form of [Core].[WeekDay] -->
+
+<app-modal #deleteModal
+           [(Visible)]='modalVisible'
+           [Header]='header("WeekDay")'
+           (onClosed)='onClosed.emit(false)'>
+    <form #weekDayDeleteUI='ngForm'
+          (ngSubmit)='onDelete(weekDayDeleteUI)'>
+        <div class='container'>
+            <presenter name='title'
+                       title='Title : '
+                       [value]='currentInstance.title' />
+			<presenter name='englishTitle'
+                       title='English Title : '
+                       [value]='currentInstance.englishTitle' />
+        </div>
+    </form>
+    <delete-buttons actions
+                    (onDelete)='onDelete(weekDayDeleteUI)'
+                    (onCancle)='onClose(false)'>
+    </delete-buttons>
+</app-modal>

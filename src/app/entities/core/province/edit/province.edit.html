@@ -1,0 +1,58 @@
+
+<!-- Edit Form of [Core].[Province] -->
+<app-modal #modal
+           [(Visible)]='modalVisible'
+           [Header]='header("استان")'
+           (onClosed)='closed(false)'>
+    <form #provinceEditUI='ngForm'
+          (ngSubmit)='Save(provinceEditUI)' 
+          autocomplete='off'>
+        <div class='form-margin'>
+            <!-- کشور -->
+            <div class='mb-3'>
+                <lookup #country
+                        required
+                        name='country'
+                        label='کشور : '
+                        textField='descriptor'
+                        valueField='id'
+                        [items]='countryLinker.list$ | async'
+                        [locked]='countryLinker.locked'
+                        [filterable]='countryLinker.filterable'
+                        [(ngModel)]='currentInstance.country'
+                        [(selectedItem)]='currentInstance.country'
+                        (onSeek)='countryLinker.onSeek($event)' >
+                </lookup>
+            </div>
+				<!-- Title -->
+            <div class='form-floating mb-3'>
+                <input #title
+                   required
+                   id='title'
+                   name='title'
+                   class='form-control'
+                   type='text'
+                   [(ngModel)]='currentInstance.title' />
+                <label for='title'>عنوان</label>
+            </div> 
+				<!-- IsActive -->
+            <div class='form-check'>
+                <input class='form-check-input'
+                       id='IsActive'
+                       name='IsActive'
+                       type='checkbox'
+                       value='' 
+                       [(ngModel)]='currentInstance.isActive' />
+                <label class='form-check-label' for='IsActive'>
+                    وضعیت
+                </label>
+            </div>
+				
+        </div>
+    </form>
+    <edit-buttons actions
+                  [disabled]='!provinceEditUI.valid'
+                  (onSave)='Save(provinceEditUI)'
+                  (onCancle)='onClose(false)'>
+    </edit-buttons>
+</app-modal>
